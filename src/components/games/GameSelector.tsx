@@ -1,0 +1,190 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import GameModal from "./GameModal";
+import MatchaCatcher from "./MatchaCatcher";
+import BobaJump from "./BobaJump";
+import MatchaFlow from "./MatchaFlow";
+import TeaMaster from "./TeaMaster";
+
+const games = [
+  {
+    id: "catcher",
+    name: "Matcha Catcher",
+    emoji: "🍵",
+    desc: "Hứng nguyên liệu rơi",
+    component: MatchaCatcher,
+  },
+  {
+    id: "boba",
+    name: "Boba Jump",
+    emoji: "🧋",
+    desc: "Nhảy lên vô tận",
+    component: BobaJump,
+  },
+  {
+    id: "flow",
+    name: "Matcha Flow",
+    emoji: "🍃",
+    desc: "Bay qua chướng ngại",
+    component: MatchaFlow,
+  },
+  {
+    id: "master",
+    name: "Tea Master",
+    emoji: "🫖",
+    desc: "Pha chế đúng công thức",
+    component: TeaMaster,
+  },
+];
+
+export default function GameSelector() {
+  const [open, setOpen] = useState(false);
+  const [activeGame, setActiveGame] = useState<string | null>(null);
+  const [hovered, setHovered] = useState(false);
+
+  const ActiveComponent = games.find((g) => g.id === activeGame)?.component;
+
+  return (
+    <>
+      {/* Floating game button - pill style */}
+      <div className="fixed bottom-6 right-6 z-50 flex items-center">
+        {/* Expanding label */}
+        <AnimatePresence>
+          {hovered && (
+            <motion.span
+              className="absolute right-full mr-3 bg-green-deeper text-white text-sm px-4 py-2 rounded-full whitespace-nowrap shadow-lg"
+              initial={{ opacity: 0, x: 10, scale: 0.9 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 10, scale: 0.9 }}
+              transition={{ duration: 0.2 }}
+            >
+              Chơi game nè!
+            </motion.span>
+          )}
+        </AnimatePresence>
+
+        {/* Glow ring */}
+        <motion.div
+          className="absolute inset-0 rounded-full bg-green-primary/30"
+          animate={{
+            scale: [1, 1.6, 1],
+            opacity: [0.4, 0, 0.4],
+          }}
+          transition={{
+            duration: 2.5,
+            repeat: Infinity,
+            ease: "easeOut",
+          }}
+        />
+
+        {/* Main button */}
+        <motion.button
+          onClick={() => setOpen(true)}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          className="relative w-16 h-16 bg-gradient-to-br from-green-primary to-green-deeper text-white rounded-full shadow-xl shadow-green-primary/40 flex items-center justify-center overflow-hidden"
+          whileHover={{ scale: 1.12 }}
+          whileTap={{ scale: 0.92 }}
+          animate={{ y: [0, -5, 0] }}
+          transition={{
+            y: { duration: 3, repeat: Infinity, ease: "easeInOut" },
+          }}
+          aria-label="Mở mini game"
+        >
+          {/* Inner shine */}
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-white/10 to-white/20 rounded-full" />
+
+          {/* Icon */}
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="relative z-10"
+          >
+            {/* Game controller */}
+            <path
+              d="M6 11H8M7 10V12"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            <circle cx="16" cy="10" r="1" fill="currentColor" />
+            <circle cx="18" cy="12" r="1" fill="currentColor" />
+            <path
+              d="M4 8C4 6.895 4.895 6 6 6H18C19.105 6 20 6.895 20 8V14C20 15.657 18.657 17 17 17H14L12 19L10 17H7C5.343 17 4 15.657 4 14V8Z"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          {/* Dot notification */}
+          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-yellow-400 rounded-full border-2 border-white flex items-center justify-center">
+            <span className="text-[8px] text-yellow-900 font-bold">4</span>
+          </span>
+        </motion.button>
+      </div>
+
+      {/* Game selector modal */}
+      <GameModal open={open && !activeGame} onClose={() => setOpen(false)}>
+        <div className="p-6">
+          <div className="text-center mb-6">
+            <div className="w-12 h-12 bg-green-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-green-primary">
+                <path d="M6 11H8M7 10V12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <circle cx="16" cy="10" r="1" fill="currentColor" />
+                <circle cx="18" cy="12" r="1" fill="currentColor" />
+                <path d="M4 8C4 6.895 4.895 6 6 6H18C19.105 6 20 6.895 20 8V14C20 15.657 18.657 17 17 17H14L12 19L10 17H7C5.343 17 4 15.657 4 14V8Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <h2 className="text-2xl text-green-deeper">Góc Giải Trí</h2>
+            <p className="text-foreground/50 text-sm mt-1">
+              Chọn trò chơi bạn thích!
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {games.map((game, i) => (
+              <motion.button
+                key={game.id}
+                onClick={() => setActiveGame(game.id)}
+                className="group bg-white rounded-2xl p-5 text-center border border-cream-dark/60 hover:border-green-primary/30 transition-colors relative overflow-hidden"
+                whileHover={{
+                  y: -6,
+                  boxShadow: "0 12px 28px rgba(4,160,77,0.12)",
+                }}
+                whileTap={{ scale: 0.96 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.08 }}
+              >
+                {/* Hover gradient */}
+                <div className="absolute inset-0 bg-gradient-to-b from-green-primary/0 to-green-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                <div className="relative z-10">
+                  <span className="text-4xl block mb-3 group-hover:scale-110 transition-transform duration-300 inline-block">
+                    {game.emoji}
+                  </span>
+                  <span className="text-green-deeper text-base block">
+                    {game.name}
+                  </span>
+                  <span className="text-foreground/40 text-xs block mt-1.5">
+                    {game.desc}
+                  </span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </GameModal>
+
+      {/* Active game modal */}
+      <GameModal open={!!activeGame} onClose={() => setActiveGame(null)}>
+        {ActiveComponent && <ActiveComponent />}
+      </GameModal>
+    </>
+  );
+}

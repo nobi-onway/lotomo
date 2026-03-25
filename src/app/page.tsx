@@ -7,6 +7,7 @@ import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WaveDivider from "@/components/WaveDivider";
+import GameSelector from "@/components/games/GameSelector";
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         <WaveDivider from="#f5f0e8" to="#026b33" />
       </main>
       <Footer />
+      <GameSelector />
     </>
   );
 }
