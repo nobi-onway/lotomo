@@ -3,18 +3,25 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import GameModal from "./GameModal";
-import MatchaCatcher from "./MatchaCatcher";
+import MatchaPuzzle from "./MatchaPuzzle";
 import BobaJump from "./BobaJump";
 import MatchaFlow from "./MatchaFlow";
-import TeaMaster from "./TeaMaster";
+import MatchaStack from "./MatchaStack";
 
 const games = [
   {
-    id: "catcher",
-    name: "Matcha Catcher",
-    emoji: "🍵",
-    desc: "Hứng nguyên liệu rơi",
-    component: MatchaCatcher,
+    id: "puzzle",
+    name: "Matcha Puzzle",
+    emoji: "🧩",
+    desc: "Xếp khối vào lưới 8x8",
+    component: MatchaPuzzle,
+  },
+  {
+    id: "stack",
+    name: "Matcha Stack",
+    emoji: "🏯",
+    desc: "Xếp chồng thật cao",
+    component: MatchaStack,
   },
   {
     id: "boba",
@@ -29,13 +36,6 @@ const games = [
     emoji: "🍃",
     desc: "Bay qua chướng ngại",
     component: MatchaFlow,
-  },
-  {
-    id: "master",
-    name: "Tea Master",
-    emoji: "🫖",
-    desc: "Pha chế đúng công thức",
-    component: TeaMaster,
   },
 ];
 
