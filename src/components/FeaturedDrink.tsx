@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export default function FeaturedDrink() {
   return (
-    <section className="py-24 md:py-32 bg-green-deeper overflow-hidden relative">
+    <section id="featured-drink" className="py-24 md:py-32 bg-green-deeper overflow-hidden relative">
       {/* Subtle background texture */}
       <div className="absolute inset-0 opacity-5">
         <div

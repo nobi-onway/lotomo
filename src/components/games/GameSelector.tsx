@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import GameModal from "./GameModal";
 import MatchaCatcher from "./MatchaCatcher";
@@ -39,22 +39,82 @@ const games = [
   },
 ];
 
+// Dark sections: home (Hero), featured-drink, footer
+const DARK_SELECTORS = [
+  "#home",
+  "#featured-drink",
+  "footer",
+];
+
+function useOnDarkBackground() {
+  const [onDark, setOnDark] = useState(true);
+
+  useEffect(() => {
+    const check = () => {
+      // The button sits at bottom-right, so check what section overlaps
+      // with the vertical position near the bottom of the viewport
+      const checkY = window.scrollY + window.innerHeight - 48;
+
+      let isDark = false;
+      for (const selector of DARK_SELECTORS) {
+        const el = document.querySelector(selector);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        const bottom = top + rect.height;
+        if (checkY >= top && checkY <= bottom) {
+          isDark = true;
+          break;
+        }
+      }
+      setOnDark(isDark);
+    };
+
+    check();
+
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          check();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
+  return onDark;
+}
+
 export default function GameSelector() {
   const [open, setOpen] = useState(false);
   const [activeGame, setActiveGame] = useState<string | null>(null);
   const [hovered, setHovered] = useState(false);
+  const onDark = useOnDarkBackground();
 
   const ActiveComponent = games.find((g) => g.id === activeGame)?.component;
 
   return (
     <>
-      {/* Floating game button - pill style */}
+      {/* Floating game button */}
       <div className="fixed bottom-6 right-6 z-50 flex items-center">
         {/* Expanding label */}
         <AnimatePresence>
           {hovered && (
             <motion.span
-              className="absolute right-full mr-3 bg-green-deeper text-white text-sm px-4 py-2 rounded-full whitespace-nowrap shadow-lg"
+              className={`absolute right-full mr-3 text-sm px-4 py-2 rounded-full whitespace-nowrap shadow-lg transition-colors duration-300 ${
+                onDark
+                  ? "bg-white text-green-deeper"
+                  : "bg-green-deeper text-white"
+              }`}
               initial={{ opacity: 0, x: 10, scale: 0.9 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 10, scale: 0.9 }}
@@ -65,12 +125,25 @@ export default function GameSelector() {
           )}
         </AnimatePresence>
 
-        {/* Glow ring */}
+        {/* Glow ring - green */}
         <motion.div
           className="absolute inset-0 rounded-full bg-green-primary/30"
           animate={{
             scale: [1, 1.6, 1],
-            opacity: [0.4, 0, 0.4],
+            opacity: onDark ? [0, 0, 0] : [0.4, 0, 0.4],
+          }}
+          transition={{
+            duration: 2.5,
+            repeat: Infinity,
+            ease: "easeOut",
+          }}
+        />
+        {/* Glow ring - white */}
+        <motion.div
+          className="absolute inset-0 rounded-full bg-white/30"
+          animate={{
+            scale: [1, 1.6, 1],
+            opacity: onDark ? [0.4, 0, 0.4] : [0, 0, 0],
           }}
           transition={{
             duration: 2.5,
@@ -84,7 +157,7 @@ export default function GameSelector() {
           onClick={() => setOpen(true)}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="relative w-16 h-16 bg-gradient-to-br from-green-primary to-green-deeper text-white rounded-full shadow-xl shadow-green-primary/40 flex items-center justify-center overflow-hidden"
+          className="relative w-16 h-16 rounded-full flex items-center justify-center overflow-hidden"
           whileHover={{ scale: 1.12 }}
           whileTap={{ scale: 0.92 }}
           animate={{ y: [0, -5, 0] }}
@@ -93,18 +166,33 @@ export default function GameSelector() {
           }}
           aria-label="Mở mini game"
         >
+          {/* Green layer (default) */}
+          <motion.div
+            className="absolute inset-0 rounded-full bg-gradient-to-br from-green-primary to-green-deeper shadow-xl shadow-green-primary/40"
+            animate={{ opacity: onDark ? 0 : 1 }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+          />
+
+          {/* White layer (on dark bg) */}
+          <motion.div
+            className="absolute inset-0 rounded-full bg-gradient-to-br from-white to-cream shadow-xl shadow-white/20"
+            animate={{ opacity: onDark ? 1 : 0 }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+          />
+
           {/* Inner shine */}
-          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-white/10 to-white/20 rounded-full" />
+          <div className="absolute inset-0 rounded-full bg-gradient-to-t from-transparent via-white/10 to-white/20" />
 
           {/* Icon */}
-          <svg
+          <motion.svg
             width="28"
             height="28"
             viewBox="0 0 24 24"
             fill="none"
             className="relative z-10"
+            animate={{ color: onDark ? "#026b33" : "#ffffff" }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
           >
-            {/* Game controller */}
             <path
               d="M6 11H8M7 10V12"
               stroke="currentColor"
@@ -119,12 +207,24 @@ export default function GameSelector() {
               strokeWidth="1.8"
               strokeLinejoin="round"
             />
-          </svg>
+          </motion.svg>
 
           {/* Dot notification */}
-          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-yellow-400 rounded-full border-2 border-white flex items-center justify-center">
-            <span className="text-[8px] text-yellow-900 font-bold">4</span>
-          </span>
+          <motion.span
+            className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full border-2 border-white flex items-center justify-center"
+            animate={{
+              backgroundColor: onDark ? "#04a04d" : "#facc15",
+            }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+          >
+            <motion.span
+              className="text-[8px] font-bold"
+              animate={{ color: onDark ? "#ffffff" : "#713f12" }}
+              transition={{ duration: 0.6, ease: "easeInOut" }}
+            >
+              4
+            </motion.span>
+          </motion.span>
         </motion.button>
       </div>
 
@@ -133,11 +233,27 @@ export default function GameSelector() {
         <div className="p-6">
           <div className="text-center mb-6">
             <div className="w-12 h-12 bg-green-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-3">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-green-primary">
-                <path d="M6 11H8M7 10V12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="text-green-primary"
+              >
+                <path
+                  d="M6 11H8M7 10V12"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
                 <circle cx="16" cy="10" r="1" fill="currentColor" />
                 <circle cx="18" cy="12" r="1" fill="currentColor" />
-                <path d="M4 8C4 6.895 4.895 6 6 6H18C19.105 6 20 6.895 20 8V14C20 15.657 18.657 17 17 17H14L12 19L10 17H7C5.343 17 4 15.657 4 14V8Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                <path
+                  d="M4 8C4 6.895 4.895 6 6 6H18C19.105 6 20 6.895 20 8V14C20 15.657 18.657 17 17 17H14L12 19L10 17H7C5.343 17 4 15.657 4 14V8Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
               </svg>
             </div>
             <h2 className="text-2xl text-green-deeper">Góc Giải Trí</h2>
@@ -161,9 +277,7 @@ export default function GameSelector() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
               >
-                {/* Hover gradient */}
                 <div className="absolute inset-0 bg-gradient-to-b from-green-primary/0 to-green-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
                 <div className="relative z-10">
                   <span className="text-4xl block mb-3 group-hover:scale-110 transition-transform duration-300 inline-block">
                     {game.emoji}
