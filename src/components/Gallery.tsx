@@ -1,7 +1,14 @@
 "use client";
 
-import { Reveal, scaleUp } from "./Motion";
+import { Reveal } from "./Motion";
 import { motion } from "framer-motion";
+import { DoodleCamera, ZigzagLine } from "./icons/Doodle";
+
+const panelStyles = [
+  { bg: "bg-matcha", text: "text-paper" },
+  { bg: "bg-paper", text: "text-ink" },
+  { bg: "bg-green-deeper", text: "text-paper" },
+];
 
 const galleryItems = [
   {
@@ -38,79 +45,68 @@ const galleryItems = [
 
 export default function Gallery() {
   return (
-    <section id="gallery" className="py-24 md:py-32 bg-warm-white overflow-hidden">
+    <section id="gallery" className="py-24 md:py-32 bg-paper overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section header */}
         <Reveal className="text-center mb-16">
-          <p className="text-green-primary text-lg tracking-wide mb-3">
+          <p className="font-mono uppercase tracking-widest text-orange-accent text-sm mb-3">
             Không Gian
           </p>
-          <h2 className="text-4xl md:text-5xl text-green-deeper">
+          <h2 className="font-baloo font-extrabold text-4xl md:text-5xl text-ink">
             Khoảnh Khắc Tại Lơ Tơ Mơ
           </h2>
-          <div className="w-12 h-px bg-green-primary mx-auto mt-6" />
+          <ZigzagLine className="text-matcha w-28 mx-auto mt-6" />
         </Reveal>
 
         {/* Masonry grid */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
-          {galleryItems.map((item, i) => (
-            <Reveal
-              key={i}
-              variants={scaleUp}
-              delay={i * 0.08}
-              className="break-inside-avoid"
-            >
-              <motion.div
-                className={`group relative ${item.aspect} bg-gradient-to-br from-green-primary/10 via-green-light/15 to-cream rounded-2xl overflow-hidden cursor-pointer`}
-                whileHover={{ scale: 1.03 }}
-                transition={{ duration: 0.35 }}
+          {galleryItems.map((item, i) => {
+            const style = panelStyles[i % panelStyles.length];
+            return (
+              <Reveal
+                key={i}
+                variants={{
+                  hidden: { opacity: 0, scale: 0.9, rotate: i % 2 === 0 ? -2 : 2 },
+                  visible: { opacity: 1, scale: 1, rotate: i % 2 === 0 ? -1 : 1 },
+                }}
+                delay={i * 0.08}
+                className="break-inside-avoid"
               >
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-green-deeper/0 group-hover:bg-green-deeper/60 transition-all duration-500 flex items-end p-6">
-                  <div className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                    <h3 className="text-white text-xl">{item.title}</h3>
-                    <p className="text-green-accent text-base mt-1">
-                      {item.subtitle}
-                    </p>
+                <motion.div
+                  className={`group relative ${item.aspect} ${style.bg} border-2 border-ink sticker-shadow overflow-hidden cursor-pointer`}
+                  whileHover={{ rotate: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/70 transition-all duration-300 flex items-end p-6">
+                    <div className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                      <h3 className="font-baloo font-bold text-paper text-xl">
+                        {item.title}
+                      </h3>
+                      <p className="font-mono text-orange-accent text-sm mt-1">
+                        {item.subtitle}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                {/* Placeholder */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <svg
-                      width="40"
-                      height="40"
-                      viewBox="0 0 40 40"
-                      fill="none"
-                      className="mx-auto text-green-primary/20"
-                    >
-                      <rect
-                        x="4"
-                        y="8"
-                        width="32"
-                        height="24"
-                        rx="4"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
+                  {/* Placeholder */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-center">
+                      <DoodleCamera
+                        className={`mx-auto ${style.text} opacity-40`}
+                        size={36}
                       />
-                      <circle cx="14" cy="18" r="3" fill="currentColor" />
-                      <path
-                        d="M4 28L14 20L22 26L28 22L36 28"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <p className="text-green-primary/30 text-sm mt-2">
-                      {item.title}
-                    </p>
+                      <p
+                        className={`font-mono text-xs mt-2 uppercase tracking-wide ${style.text} opacity-40`}
+                      >
+                        {item.title}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            </Reveal>
-          ))}
+                </motion.div>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

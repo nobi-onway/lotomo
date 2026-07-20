@@ -15,17 +15,14 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <WaveDivider from="#026b33" to="#faf9f6" />
         <About />
-        <WaveDivider from="#faf9f6" to="#026b33" />
+        <WaveDivider from="#f2ecdd" to="#026b33" />
         <FeaturedDrink />
-        <WaveDivider from="#026b33" to="#f5f0e8" />
+        <WaveDivider from="#026b33" to="#f2ecdd" />
         <Menu />
-        <WaveDivider from="#f5f0e8" to="#faf9f6" />
         <Gallery />
-        <WaveDivider from="#faf9f6" to="#f5f0e8" />
         <Contact />
-        <WaveDivider from="#f5f0e8" to="#026b33" />
+        <WaveDivider from="#f2ecdd" to="#026b33" />
       </main>
       <Footer />
       <GameSelector />

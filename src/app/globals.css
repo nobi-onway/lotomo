@@ -11,6 +11,12 @@
   --cream: #f5f0e8;
   --cream-dark: #e8dfd3;
   --warm-white: #faf9f6;
+
+  /* Poster/streetwear rebrand tokens */
+  --ink: #16150f;
+  --paper: #f2ecdd;
+  --matcha: #1f7a3d;
+  --orange-accent: #e8641a;
 }
 
 @theme inline {
@@ -24,7 +30,13 @@
   --color-cream: var(--cream);
   --color-cream-dark: var(--cream-dark);
   --color-warm-white: var(--warm-white);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-matcha: var(--matcha);
+  --color-orange-accent: var(--orange-accent);
   --font-itim: var(--font-itim);
+  --font-baloo: var(--font-baloo);
+  --font-mono: var(--font-plex-mono);
 }
 
 body {
@@ -35,6 +47,26 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Fixed film-grain overlay for the analog/poster feel */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hard offset "sticker" shadow, replaces soft blurred card shadows */
+.sticker-shadow {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sticker-shadow-sm {
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 ::-webkit-scrollbar {

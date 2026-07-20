@@ -2,6 +2,7 @@
 
 import { Reveal, fadeLeft, fadeRight } from "./Motion";
 import { motion } from "framer-motion";
+import { DoodlePin, ZigzagLine } from "./icons/Doodle";
 
 const socials = [
   {
@@ -35,17 +36,17 @@ const socials = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-32 bg-cream overflow-hidden">
+    <section id="contact" className="py-24 md:py-32 bg-paper overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section header */}
         <Reveal className="text-center mb-16">
-          <p className="text-green-primary text-lg tracking-wide mb-3">
+          <p className="font-mono uppercase tracking-widest text-orange-accent text-sm mb-3">
             Liên Hệ
           </p>
-          <h2 className="text-4xl md:text-5xl text-green-deeper">
+          <h2 className="font-baloo font-extrabold text-4xl md:text-5xl text-ink">
             Ghé Thăm Lơ Tơ Mơ
           </h2>
-          <div className="w-12 h-px bg-green-primary mx-auto mt-6" />
+          <div className="w-12 h-1 bg-matcha mx-auto mt-6" />
         </Reveal>
 
         <div className="grid md:grid-cols-2 gap-12">
@@ -53,8 +54,11 @@ export default function Contact() {
           <Reveal variants={fadeLeft}>
             <div className="space-y-8">
               <div>
-                <h3 className="text-xl text-green-deeper mb-4">Địa Chỉ</h3>
-                <p className="text-foreground/60 text-lg leading-relaxed">
+                <h3 className="font-baloo font-bold text-xl text-ink mb-3">
+                  Địa Chỉ
+                </h3>
+                <ZigzagLine className="text-matcha w-16 mb-3" />
+                <p className="text-ink/60 text-lg leading-relaxed">
                   123 Đường ABC, Quận 1
                   <br />
                   TP. Hồ Chí Minh, Việt Nam
@@ -62,22 +66,28 @@ export default function Contact() {
               </div>
 
               <div>
-                <h3 className="text-xl text-green-deeper mb-4">Giờ Mở Cửa</h3>
-                <div className="space-y-2 text-foreground/60 text-lg">
+                <h3 className="font-baloo font-bold text-xl text-ink mb-3">
+                  Giờ Mở Cửa
+                </h3>
+                <ZigzagLine className="text-matcha w-16 mb-3" />
+                <div className="space-y-2 font-mono text-ink/60 text-base">
                   <div className="flex justify-between max-w-xs">
                     <span>Thứ 2 - Thứ 6</span>
-                    <span className="text-green-deeper">7:30 - 22:00</span>
+                    <span className="text-orange-accent">7:30 - 22:00</span>
                   </div>
                   <div className="flex justify-between max-w-xs">
                     <span>Thứ 7 - Chủ Nhật</span>
-                    <span className="text-green-deeper">8:00 - 23:00</span>
+                    <span className="text-orange-accent">8:00 - 23:00</span>
                   </div>
                 </div>
               </div>
 
               <div>
-                <h3 className="text-xl text-green-deeper mb-4">Liên Hệ</h3>
-                <div className="space-y-2 text-foreground/60 text-lg">
+                <h3 className="font-baloo font-bold text-xl text-ink mb-3">
+                  Liên Hệ
+                </h3>
+                <ZigzagLine className="text-matcha w-16 mb-3" />
+                <div className="space-y-2 font-mono text-ink/60 text-base">
                   <p>Điện thoại: 0123 456 789</p>
                   <p>Email: hello@lotomo.vn</p>
                 </div>
@@ -90,8 +100,8 @@ export default function Contact() {
                     key={social.name}
                     href={social.href}
                     aria-label={social.name}
-                    className="w-11 h-11 rounded-full bg-green-primary/10 flex items-center justify-center text-green-primary hover:bg-green-primary hover:text-white transition-colors duration-300"
-                    whileHover={{ scale: 1.2, rotate: 5 }}
+                    className="w-11 h-11 rounded-full border-2 border-ink flex items-center justify-center text-ink hover:bg-orange-accent transition-colors duration-300"
+                    whileHover={{ scale: 1.1, rotate: 5 }}
                     whileTap={{ scale: 0.9 }}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -107,35 +117,15 @@ export default function Contact() {
 
           {/* Map */}
           <Reveal variants={fadeRight}>
-            <div className="bg-white rounded-2xl overflow-hidden shadow-sm">
-              <div className="w-full h-full min-h-[400px] bg-gradient-to-br from-green-primary/5 via-cream to-green-accent/5 flex items-center justify-center">
+            <div className="bg-matcha border-2 border-ink sticker-shadow relative overflow-hidden">
+              <div className="absolute inset-3 border border-dashed border-paper/40" />
+              <div className="w-full h-full min-h-[400px] flex items-center justify-center">
                 <div className="text-center">
-                  <svg
-                    width="48"
-                    height="48"
-                    viewBox="0 0 48 48"
-                    fill="none"
-                    className="mx-auto text-green-primary/30 mb-3"
-                  >
-                    <path
-                      d="M24 4C16.268 4 10 10.268 10 18C10 28 24 44 24 44C24 44 38 28 38 18C38 10.268 31.732 4 24 4Z"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      fill="currentColor"
-                      fillOpacity="0.1"
-                    />
-                    <circle
-                      cx="24"
-                      cy="18"
-                      r="5"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                  <p className="text-green-primary/40 text-base">
-                    Bản đồ sẽ được hiển thị tại đây
+                  <DoodlePin className="mx-auto text-paper/70 mb-3" size={40} />
+                  <p className="font-mono text-paper/60 text-sm uppercase tracking-wide">
+                    Bản đồ sẽ hiển thị tại đây
                   </p>
-                  <p className="text-green-primary/30 text-sm mt-1">
+                  <p className="font-mono text-paper/40 text-xs mt-1">
                     Google Maps Embed
                   </p>
                 </div>

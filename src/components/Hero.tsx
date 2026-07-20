@@ -1,29 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { DoodleCup } from "./icons/Doodle";
 
 const containerVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.15, delayChildren: 0.3 },
+    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] as const },
-  },
-};
-
-const floatAnimation = {
-  y: [0, -12, 0],
-  transition: {
-    duration: 4,
-    repeat: Infinity,
-    ease: "easeInOut" as const,
+    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const },
   },
 };
 
@@ -31,150 +23,120 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center overflow-hidden bg-paper pt-28 pb-16 md:pt-24"
     >
-      {/* Background */}
-      <div className="absolute inset-0 bg-green-deeper" />
+      {/* Halftone dot texture */}
       <div
         className="absolute inset-0 opacity-15"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237eddaa' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundImage: `radial-gradient(var(--ink) 1px, transparent 1px)`,
+          backgroundSize: "16px 16px",
         }}
       />
 
-      {/* Animated decorative circles */}
-      <motion.div
-        className="absolute top-20 left-10 w-72 h-72 bg-green-light/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute bottom-20 right-10 w-96 h-96 bg-green-accent/10 rounded-full blur-3xl"
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.2, 0.4, 0.2],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-      />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center w-full">
+        {/* Text block */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.p
+            className="font-mono uppercase tracking-widest text-orange-accent text-sm mb-5"
+            variants={itemVariants}
+          >
+            Nghệ thuật matcha thủ công
+          </motion.p>
 
-      {/* Content */}
-      <motion.div
-        className="relative z-10 text-center px-6 max-w-4xl mx-auto"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Floating leaf icon */}
-        <motion.div className="mb-8 flex justify-center" variants={itemVariants}>
+          <motion.h1
+            className="font-itim text-6xl md:text-8xl text-ink leading-[0.95] -rotate-2 origin-left"
+            variants={itemVariants}
+          >
+            Lơ Tơ Mơ
+          </motion.h1>
+
           <motion.svg
-            width="48"
-            height="48"
-            viewBox="0 0 48 48"
-            fill="none"
-            className="text-green-accent"
-            animate={floatAnimation}
+            className="mt-4 mb-6 w-40"
+            height="14"
+            viewBox="0 0 160 14"
+            variants={itemVariants}
           >
             <path
-              d="M24 4C24 4 8 16 8 28C8 36.837 15.163 44 24 44C32.837 44 40 36.837 40 28C40 16 24 4 24 4Z"
-              fill="currentColor"
-              fillOpacity="0.3"
-            />
-            <path
-              d="M24 44V12"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M24 20C28 16 32 18 34 22"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M24 28C20 24 16 26 14 30"
-              stroke="currentColor"
-              strokeWidth="1.5"
+              d="M2 8C12 2 22 12 32 6C42 0 52 12 62 6C72 0 82 12 92 6C102 0 112 12 122 6C132 0 142 12 152 6"
+              stroke="var(--orange-accent)"
+              strokeWidth="3"
+              fill="none"
               strokeLinecap="round"
             />
           </motion.svg>
+
+          <motion.p
+            className="text-lg md:text-xl text-ink/70 max-w-md leading-relaxed mb-10"
+            variants={itemVariants}
+          >
+            Nơi hương vị truyền thống Nhật Bản hoà quyện cùng phong cách hiện
+            đại. Mỗi tách trà là một tác phẩm nghệ thuật.
+          </motion.p>
+
+          <motion.div className="flex flex-wrap gap-4" variants={itemVariants}>
+            <motion.a
+              href="#menu"
+              className="inline-block px-7 py-3 bg-orange-accent text-ink font-mono uppercase text-sm tracking-wide border-2 border-ink sticker-shadow-sm hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-all duration-150"
+            >
+              Khám Phá Thực Đơn
+            </motion.a>
+            <motion.a
+              href="#about"
+              className="inline-block px-7 py-3 border-2 border-ink text-ink font-mono uppercase text-sm tracking-wide hover:bg-ink hover:text-paper transition-colors duration-200"
+            >
+              Câu Chuyện
+            </motion.a>
+          </motion.div>
         </motion.div>
 
-        <motion.p
-          className="text-green-accent text-lg tracking-wide mb-4"
-          variants={itemVariants}
-        >
-          Nghệ thuật Matcha Thủ Công
-        </motion.p>
-
-        <motion.h1
-          className="text-6xl md:text-8xl text-white tracking-wide mb-6"
-          variants={itemVariants}
-        >
-          Lơ Tơ Mơ
-        </motion.h1>
-
+        {/* Photo placeholder block */}
         <motion.div
-          className="w-16 h-px bg-green-accent mx-auto mb-6"
-          variants={{
-            hidden: { opacity: 0, scaleX: 0 },
-            visible: {
-              opacity: 1,
-              scaleX: 1,
-              transition: { duration: 0.8, ease: "easeOut" },
-            },
-          }}
-        />
-
-        <motion.p
-          className="text-xl md:text-2xl text-green-accent/80 max-w-2xl mx-auto leading-relaxed mb-10"
-          variants={itemVariants}
+          className="relative mx-auto md:ml-auto md:mr-0"
+          initial={{ opacity: 0, scale: 0.92, rotate: 4 }}
+          animate={{ opacity: 1, scale: 1, rotate: 2 }}
+          transition={{ duration: 0.7, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          Nơi hương vị truyền thống Nhật Bản hoà quyện cùng phong cách hiện
-          đại. Mỗi tách trà là một tác phẩm nghệ thuật.
-        </motion.p>
+          <div className="w-64 h-80 md:w-80 md:h-96 bg-matcha border-2 border-ink sticker-shadow flex items-center justify-center relative">
+            <div className="absolute inset-3 border border-dashed border-paper/40" />
+            <div className="text-center px-6">
+              <DoodleCup className="text-paper/70 mx-auto mb-3" size={56} />
+              <p className="font-mono text-paper/50 text-xs uppercase tracking-wide">
+                Ảnh sản phẩm thật
+                <br />
+                sẽ đặt ở đây
+              </p>
+            </div>
+          </div>
 
-        <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-          variants={itemVariants}
-        >
-          <motion.a
-            href="#menu"
-            className="inline-block px-8 py-3.5 bg-green-primary text-white text-lg rounded-full hover:bg-green-light transition-colors duration-300 hover:shadow-lg hover:shadow-green-primary/25"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
+          {/* Price sticker badge */}
+          <motion.div
+            className="absolute -bottom-5 -left-6 bg-paper text-ink border-2 border-ink sticker-shadow-sm px-4 py-2 -rotate-6"
+            initial={{ scale: 0, rotate: 12 }}
+            animate={{ scale: 1, rotate: -6 }}
+            transition={{ delay: 0.7, type: "spring", stiffness: 200 }}
           >
-            Khám Phá Thực Đơn
-          </motion.a>
-          <motion.a
-            href="#about"
-            className="inline-block px-8 py-3.5 border border-green-accent/40 text-green-accent text-lg rounded-full hover:bg-green-accent/10 transition-colors duration-300"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            Câu Chuyện Của Chúng Tôi
-          </motion.a>
+            <span className="font-mono text-lg">25k / 30k</span>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
 
       {/* Scroll indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 1 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
       >
-        <span className="text-green-accent/60 text-sm">Cuộn xuống</span>
+        <span className="font-mono text-ink/40 text-xs uppercase tracking-widest">
+          Cuộn xuống
+        </span>
         <motion.div
-          className="w-px h-12 bg-gradient-to-b from-green-accent/60 to-transparent"
+          className="w-px h-10 bg-gradient-to-b from-orange-accent to-transparent"
           animate={{ scaleY: [1, 0.5, 1], opacity: [0.6, 0.3, 0.6] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         />

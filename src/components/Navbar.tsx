@@ -23,22 +23,20 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm py-3"
+          ? "bg-paper border-b-2 border-ink py-3"
           : "bg-transparent py-6"
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <motion.a
           href="#home"
-          className={`text-2xl tracking-wide transition-colors duration-300 ${
-            scrolled ? "text-green-primary" : "text-white"
-          }`}
-          whileHover={{ scale: 1.05 }}
+          className="font-baloo font-extrabold text-2xl tracking-wide -rotate-2 text-matcha"
+          whileHover={{ scale: 1.05, rotate: 0 }}
         >
           Lơ Tơ Mơ
         </motion.a>
@@ -53,9 +51,7 @@ export default function Navbar() {
             >
               <a
                 href={link.href}
-                className={`text-base transition-colors duration-300 hover:text-green-light ${
-                  scrolled ? "text-green-deeper" : "text-white"
-                }`}
+                className="font-mono uppercase text-sm tracking-wider text-ink transition-colors duration-300 hover:text-orange-accent"
               >
                 {link.label}
               </a>
@@ -69,19 +65,19 @@ export default function Navbar() {
           aria-label="Mở menu"
         >
           <span
-            className={`block w-6 h-0.5 transition-all duration-300 ${
-              scrolled ? "bg-green-primary" : "bg-white"
-            } ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
+            className={`block w-6 h-0.5 bg-ink transition-all duration-300 ${
+              menuOpen ? "rotate-45 translate-y-2" : ""
+            }`}
           />
           <span
-            className={`block w-6 h-0.5 transition-all duration-300 ${
-              scrolled ? "bg-green-primary" : "bg-white"
-            } ${menuOpen ? "opacity-0" : ""}`}
+            className={`block w-6 h-0.5 bg-ink transition-all duration-300 ${
+              menuOpen ? "opacity-0" : ""
+            }`}
           />
           <span
-            className={`block w-6 h-0.5 transition-all duration-300 ${
-              scrolled ? "bg-green-primary" : "bg-white"
-            } ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
+            className={`block w-6 h-0.5 bg-ink transition-all duration-300 ${
+              menuOpen ? "-rotate-45 -translate-y-2" : ""
+            }`}
           />
         </button>
       </div>
@@ -90,11 +86,11 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="md:hidden bg-white/95 backdrop-blur-md overflow-hidden"
+            className="md:hidden bg-paper border-b-2 border-ink overflow-hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
           >
             <ul className="px-6 py-4 space-y-4">
               {navLinks.map((link, i) => (
@@ -107,7 +103,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block text-base text-green-deeper hover:text-green-light transition-colors"
+                    className="block font-mono uppercase text-sm tracking-wider text-ink hover:text-orange-accent transition-colors"
                   >
                     {link.label}
                   </a>
