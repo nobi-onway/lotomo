@@ -69,44 +69,47 @@ function ItemRow({ item }: { item: MenuItem }) {
 function CategoryBlock({ category }: { category: MenuCategory }) {
   return (
     <div className="relative">
-      {/* oversized ghost number watermark */}
-      <span
-        aria-hidden
-        className="pointer-events-none select-none absolute -top-6 right-0 z-0 font-baloo font-extrabold text-[110px] leading-none text-ink/[0.05]"
-      >
-        {numberOf[category.id]}
-      </span>
-
-      <div className="relative z-10">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-baloo font-bold text-2xl md:text-[26px] text-ink">
-            {category.title}
-          </h3>
-          {category.note && (
-            <span className="font-mono text-[11px] uppercase tracking-wide text-ink/40 whitespace-nowrap">
-              {category.note}
-            </span>
+      {/* masthead — clips the oversized watermark so it never bleeds into the list */}
+      <div className="relative min-h-[2.75rem] pb-1">
+        <span
+          aria-hidden
+          className="pointer-events-none select-none absolute -top-5 right-0 z-0 font-baloo font-extrabold text-[88px] leading-none text-ink/[0.06]"
+        >
+          {numberOf[category.id]}
+        </span>
+        <div className="relative z-10">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="font-baloo font-bold text-2xl md:text-[26px] text-ink">
+              {category.title}
+            </h3>
+            {category.note && (
+              <span className="font-mono text-[11px] uppercase tracking-wide text-ink/40 whitespace-nowrap">
+                {category.note}
+              </span>
+            )}
+          </div>
+          {category.subtitle && (
+            <p className="text-sm text-ink/50 mt-1">{category.subtitle}</p>
           )}
         </div>
-        {category.subtitle && (
-          <p className="text-sm text-ink/50 mt-1">{category.subtitle}</p>
-        )}
-        {/* hairline rule with a short matcha accent */}
-        <div className="relative h-[3px] w-full bg-ink/10 mt-3 mb-5">
-          <motion.span
-            className="absolute left-0 top-0 h-full w-12 bg-matcha origin-left"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 1 }}
-            transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
-          />
-        </div>
-        <ul className="space-y-4">
-          {category.items.map((item) => (
-            <ItemRow key={item.name} item={item} />
-          ))}
-        </ul>
       </div>
+
+      {/* hairline rule with a short matcha accent */}
+      <div className="relative h-[3px] w-full bg-ink/10 mt-3 mb-5">
+        <motion.span
+          className="absolute left-0 top-0 h-full w-12 bg-matcha origin-left"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 1 }}
+          transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
+        />
+      </div>
+
+      <ul className="space-y-4">
+        {category.items.map((item) => (
+          <ItemRow key={item.name} item={item} />
+        ))}
+      </ul>
     </div>
   );
 }
@@ -181,12 +184,12 @@ export default function Menu() {
                 </div>
                 <div className="relative h-[3px] w-full bg-ink/10 mt-3 mb-5">
                   <motion.span
-            className="absolute left-0 top-0 h-full w-12 bg-matcha origin-left"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 1 }}
-            transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
-          />
+                    className="absolute left-0 top-0 h-full w-12 bg-matcha origin-left"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 1 }}
+                    transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
+                  />
                 </div>
                 <ul className="space-y-2.5">
                   {toppings.map((topping) => (
@@ -208,12 +211,12 @@ export default function Menu() {
                   </h3>
                   <div className="relative h-[3px] w-full bg-ink/10 mt-3 mb-5">
                     <motion.span
-            className="absolute left-0 top-0 h-full w-12 bg-matcha origin-left"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 1 }}
-            transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
-          />
+                      className="absolute left-0 top-0 h-full w-12 bg-matcha origin-left"
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, amount: 1 }}
+                      transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
+                    />
                   </div>
                   <ul className="space-y-3">
                     {group.options.map((option) => (
