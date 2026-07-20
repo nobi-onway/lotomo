@@ -9,6 +9,8 @@ export interface MenuItem {
   price?: string;
   /** Optional highlight sticker, e.g. "Bán chạy", "Mới", "Đặc biệt" */
   tag?: string;
+  /** Marks a house-signature drink (footnote ✳) */
+  signature?: boolean;
 }
 
 export interface MenuCategory {
@@ -46,6 +48,7 @@ export const menuCategories: MenuCategory[] = [
         priceM: "25.000",
         priceL: "30.000",
         tag: "Bán chạy",
+        signature: true,
       },
       {
         name: "Matcha Xoài",
@@ -98,6 +101,7 @@ export const menuCategories: MenuCategory[] = [
         priceM: "35.000",
         priceL: "40.000",
         tag: "Đặc biệt",
+        signature: true,
       },
       {
         name: "Matcha Creamy Oreo",
@@ -118,7 +122,12 @@ export const menuCategories: MenuCategory[] = [
     title: "Trà Sữa Nguyên Lá",
     note: "Size L",
     items: [
-      { name: "Lục Trà Sữa Hoàng Kim", price: "25.000", tag: "Bán chạy" },
+      {
+        name: "Lục Trà Sữa Hoàng Kim",
+        price: "25.000",
+        tag: "Bán chạy",
+        signature: true,
+      },
       { name: "Trà Sữa Hoàng Kim", price: "25.000" },
       { name: "Hồng Trà Sữa / Lục Trà Sữa", price: "20.000" },
       { name: "Trà Sữa Cacao", price: "25.000" },
