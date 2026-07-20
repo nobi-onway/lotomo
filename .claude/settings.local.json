@@ -3,7 +3,26 @@
     "allow": [
       "WebFetch(domain:lamtra.vn)",
       "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
-      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack --no-react-compiler)"
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack --no-react-compiler)",
+      "Bash(npx tsc *)",
+      "Bash(node_modules/.bin/tsc --noEmit)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(tee /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/8acbdcda-be3a-48e7-9db0-160073f02486/scratchpad/dev.log)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3411/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3411/menu)",
+      "Bash(curl -s http://localhost:3411/ -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/8acbdcda-be3a-48e7-9db0-160073f02486/scratchpad/home.html)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(curl *)",
+      "Skill(run)",
+      "Bash(npx --no-install playwright --version)",
+      "Bash(npx playwright *)",
+      "Bash(node *)",
+      "Bash(NODE_PATH=/Users/nobi/Repository/Web/lotomo/node_modules node *)",
+      "Bash(lsof -nP -iTCP -sTCP:LISTEN)",
+      "Bash(ps *)",
+      "Bash(kill 3647)",
+      "Bash(git checkout *)"
     ]
   }
 }

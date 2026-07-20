@@ -1,134 +1,151 @@
 "use client";
 
-import { Reveal, StaggerParent, StaggerItem, scaleUp, motion } from "./Motion";
+import { Reveal, StaggerParent, StaggerItem, fadeUp } from "./Motion";
+import { ZigzagLine } from "./icons/Doodle";
+import {
+  menuCategories,
+  toppings,
+  menuOptionGroups,
+  type MenuItem,
+} from "@/data/menu";
 
-const menuItems = [
-  {
-    name: "Matcha Latte",
-    description: "Matcha Uji nguyên chất kết hợp sữa tươi béo ngậy",
-    price: "55.000",
-    tag: "Bán chạy",
-  },
-  {
-    name: "Trà Sữa Matcha Trân Châu",
-    description: "Matcha latte với trân châu đường đen tự làm",
-    price: "59.000",
-    tag: "Đặc biệt",
-  },
-  {
-    name: "Hojicha Latte",
-    description: "Trà rang Hojicha thơm nồng với sữa tươi",
-    price: "55.000",
-    tag: null,
-  },
-  {
-    name: "Matcha Đào",
-    description: "Matcha đá xay với đào tươi theo mùa",
-    price: "65.000",
-    tag: "Mới",
-  },
-  {
-    name: "Genmaicha",
-    description: "Trà xanh Nhật Bản kết hợp gạo rang truyền thống",
-    price: "45.000",
-    tag: null,
-  },
-  {
-    name: "Matcha Affogato",
-    description: "Matcha shot nóng dội lên kem vanilla tự làm",
-    price: "69.000",
-    tag: "Đặc biệt",
-  },
-];
+function ItemPrice({ item }: { item: MenuItem }) {
+  if (item.priceM && item.priceL) {
+    return (
+      <span className="text-right whitespace-nowrap leading-tight font-mono">
+        <span className="block text-orange-accent text-sm">
+          M {item.priceM}
+        </span>
+        <span className="block text-orange-accent text-sm">
+          L {item.priceL}
+        </span>
+      </span>
+    );
+  }
+
+  return (
+    <span className="font-mono text-orange-accent text-base whitespace-nowrap">
+      {item.price}
+    </span>
+  );
+}
 
 export default function Menu() {
   return (
-    <section id="menu" className="py-24 md:py-32 bg-cream overflow-hidden">
+    <section id="menu" className="py-24 md:py-32 bg-paper overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section header */}
         <Reveal className="text-center mb-16">
-          <p className="text-green-primary text-lg tracking-wide mb-3">
+          <p className="font-mono uppercase tracking-widest text-orange-accent text-sm mb-3">
             Thực Đơn
           </p>
-          <h2 className="text-4xl md:text-5xl text-green-deeper">
+          <h2 className="font-baloo font-extrabold text-4xl md:text-5xl text-ink">
             Tinh Hoa Matcha
           </h2>
-          <div className="w-12 h-px bg-green-primary mx-auto mt-6" />
-          <p className="text-foreground/60 text-lg mt-6 max-w-lg mx-auto">
+          <div className="w-12 h-1 bg-matcha mx-auto mt-6" />
+          <p className="text-ink/60 text-lg mt-6 max-w-lg mx-auto">
             Mỗi món nước được pha chế thủ công từ nguyên liệu tươi, mang đến
             hương vị chân thực nhất
           </p>
         </Reveal>
 
-        {/* Menu grid */}
-        <StaggerParent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {menuItems.map((item) => (
-            <StaggerItem key={item.name} variants={scaleUp}>
-              <motion.div
-                className="group bg-white rounded-2xl overflow-hidden relative h-full border border-cream-dark/50"
-                whileHover={{
-                  y: -8,
-                  boxShadow: "0 20px 40px rgba(4, 160, 77, 0.1)",
-                }}
-                transition={{ duration: 0.3 }}
-              >
-                {/* Image area - compact */}
-                <div className="relative w-full aspect-[4/3] bg-gradient-to-br from-green-primary/10 via-green-light/15 to-green-accent/10 flex items-center justify-center group-hover:from-green-primary/15 group-hover:via-green-light/20 group-hover:to-green-accent/15 transition-all duration-500">
-                  {item.tag && (
-                    <span className="absolute top-3 left-3 bg-green-primary text-white text-sm px-3 py-1 rounded-full z-10">
-                      {item.tag}
+        {/* Menu categories */}
+        <div className="space-y-16">
+          {menuCategories.map((category) => (
+            <div key={category.id}>
+              <Reveal className="mb-6">
+                <div className="flex items-baseline gap-3">
+                  <h3 className="font-baloo font-bold text-2xl md:text-3xl text-ink">
+                    {category.title}
+                  </h3>
+                  {category.note && (
+                    <span className="font-mono text-xs uppercase text-ink/40 border border-ink/20 rounded-full px-2 py-0.5">
+                      {category.note}
                     </span>
                   )}
-                  <svg
-                    width="44"
-                    height="44"
-                    viewBox="0 0 48 48"
-                    fill="none"
-                    className="text-green-primary/25 group-hover:text-green-primary/40 transition-colors duration-500"
-                  >
-                    <circle
-                      cx="24"
-                      cy="28"
-                      r="14"
-                      fill="currentColor"
-                      fillOpacity="0.3"
-                    />
-                    <ellipse
-                      cx="24"
-                      cy="28"
-                      rx="14"
-                      ry="4"
-                      fill="currentColor"
-                      fillOpacity="0.5"
-                    />
-                    <path
-                      d="M38 28C40 28 42 26 42 24C42 22 40 20 38 20"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
                 </div>
+                <ZigzagLine className="text-matcha w-28 mt-1" />
+              </Reveal>
 
-                {/* Content area */}
-                <div className="p-5">
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <h3 className="text-lg text-green-deeper leading-snug">
-                      {item.name}
-                    </h3>
-                    <span className="text-green-primary text-lg whitespace-nowrap">
-                      {item.price}
-                      <span className="text-xs text-foreground/40 ml-0.5">đ</span>
-                    </span>
-                  </div>
-                  <p className="text-sm text-foreground/50 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </motion.div>
-            </StaggerItem>
+              <StaggerParent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {category.items.map((item) => (
+                  <StaggerItem key={item.name} variants={fadeUp}>
+                    <div className="bg-paper p-5 h-full border-2 border-ink sticker-shadow-sm flex items-start justify-between gap-3 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-all duration-150">
+                      <div>
+                        <h4 className="text-lg text-ink leading-snug">
+                          {item.name}
+                        </h4>
+                        {item.description && (
+                          <p className="text-sm text-ink/50 leading-relaxed mt-1">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+                      <ItemPrice item={item} />
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerParent>
+            </div>
           ))}
-        </StaggerParent>
+        </div>
+
+        {/* Topping */}
+        <div className="mt-16">
+          <Reveal className="mb-6">
+            <h3 className="font-baloo font-bold text-2xl md:text-3xl text-ink">
+              Topping
+            </h3>
+            <ZigzagLine className="text-orange-accent w-28 mt-1" />
+          </Reveal>
+          <StaggerParent className="flex flex-wrap gap-3">
+            {toppings.map((topping) => (
+              <StaggerItem key={topping.name} variants={fadeUp}>
+                <div className="bg-paper px-5 py-2.5 border-2 border-ink sticker-shadow-sm flex items-center gap-2 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-150">
+                  <span className="text-ink">{topping.name}</span>
+                  <span className="font-mono text-orange-accent text-sm">
+                    {topping.price}
+                  </span>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerParent>
+        </div>
+
+        {/* Options */}
+        <div className="mt-16 grid md:grid-cols-2 gap-8">
+          {menuOptionGroups.map((group) => (
+            <div key={group.id}>
+              <Reveal className="mb-4">
+                <h3 className="font-baloo font-bold text-xl text-ink">
+                  {group.title}
+                </h3>
+                <ZigzagLine className="text-matcha w-20 mt-1" />
+              </Reveal>
+              <StaggerParent className="space-y-3">
+                {group.options.map((option) => (
+                  <StaggerItem key={option.name} variants={fadeUp}>
+                    <div className="bg-paper p-4 border-2 border-ink sticker-shadow-sm flex items-start justify-between gap-3">
+                      <div>
+                        <span className="text-ink">{option.name}</span>
+                        {option.description && (
+                          <p className="text-sm text-ink/50 mt-0.5">
+                            {option.description}
+                          </p>
+                        )}
+                      </div>
+                      {option.extra && (
+                        <span className="font-mono text-orange-accent text-sm whitespace-nowrap">
+                          {option.extra}
+                        </span>
+                      )}
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerParent>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -35,13 +35,15 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-green-deeper text-white py-16 overflow-hidden">
+    <footer className="bg-green-deeper text-paper py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <StaggerParent className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <StaggerItem>
-            <h3 className="text-3xl tracking-wide mb-4">Lơ Tơ Mơ</h3>
-            <p className="text-green-accent/70 text-base leading-relaxed max-w-xs mb-6">
+            <h3 className="font-baloo font-extrabold text-3xl tracking-wide mb-4 -rotate-2 inline-block">
+              Lơ Tơ Mơ
+            </h3>
+            <p className="text-paper/60 text-base leading-relaxed max-w-xs mb-6">
               Nghệ thuật matcha thủ công Nhật Bản. Mỗi tách trà là một hành
               trình cảm xúc.
             </p>
@@ -51,7 +53,7 @@ export default function Footer() {
                   key={social.name}
                   href={social.href}
                   aria-label={social.name}
-                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/60 hover:bg-green-primary hover:text-white transition-all duration-300"
+                  className="w-9 h-9 rounded-full border-2 border-paper/30 flex items-center justify-center text-paper/60 hover:bg-orange-accent hover:text-ink hover:border-orange-accent transition-all duration-300"
                 >
                   {social.icon}
                 </a>
@@ -61,7 +63,9 @@ export default function Footer() {
 
           {/* Quick links */}
           <StaggerItem>
-            <h4 className="text-lg mb-4 text-green-accent">Liên Kết</h4>
+            <h4 className="font-mono uppercase text-sm tracking-wide mb-4 text-orange-accent">
+              Liên Kết
+            </h4>
             <ul className="space-y-2">
               {[
                 { href: "#home", label: "Trang Chủ" },
@@ -73,7 +77,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-white/60 hover:text-green-accent transition-colors text-base"
+                    className="text-paper/60 hover:text-orange-accent transition-colors text-base"
                   >
                     {link.label}
                   </a>
@@ -84,20 +88,20 @@ export default function Footer() {
 
           {/* Newsletter */}
           <StaggerItem>
-            <h4 className="text-lg mb-4 text-green-accent">Nhận Ưu Đãi</h4>
-            <p className="text-white/60 text-base mb-4">
+            <h4 className="font-mono uppercase text-sm tracking-wide mb-4 text-orange-accent">
+              Nhận Ưu Đãi
+            </h4>
+            <p className="text-paper/60 text-base mb-4">
               Đăng ký để nhận thông tin ưu đãi và sự kiện mới nhất
             </p>
             <div className="flex gap-2">
               <input
                 type="email"
                 placeholder="Email của bạn"
-                className="flex-1 px-4 py-2.5 bg-white/10 rounded-full text-base text-white placeholder:text-white/40 border border-white/10 focus:outline-none focus:border-green-accent/50 transition-colors"
+                className="flex-1 px-4 py-2.5 bg-transparent text-base text-paper placeholder:text-paper/40 border-2 border-paper/30 focus:outline-none focus:border-orange-accent transition-colors"
               />
               <motion.button
-                className="px-5 py-2.5 bg-green-primary rounded-full text-base hover:bg-green-light transition-colors"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="px-5 py-2.5 bg-orange-accent text-ink font-mono uppercase text-sm border-2 border-ink sticker-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-150"
               >
                 Gửi
               </motion.button>
@@ -107,11 +111,11 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <Reveal>
-          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/40 text-sm">
+          <div className="border-t-2 border-paper/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="font-mono text-paper/40 text-xs">
               &copy; 2026 Lơ Tơ Mơ. Tất cả quyền được bảo lưu.
             </p>
-            <p className="text-white/30 text-sm">
+            <p className="font-mono text-paper/30 text-xs">
               Thiết kế với tình yêu và matcha
             </p>
           </div>
