@@ -65,6 +65,42 @@ export function DoodlePin({ className, size = 32 }: DoodleProps) {
   );
 }
 
+export function DoodlePushpin({ className, size = 32 }: DoodleProps) {
+  return (
+    <svg width={size} height={size} className={className} {...base}>
+      <ellipse
+        cx="24"
+        cy="15"
+        rx="11"
+        ry="7"
+        stroke="currentColor"
+        transform="rotate(-12 24 15)"
+      />
+      <path d="M25 22L23 41" stroke="currentColor" />
+      <path d="M16 12C18 10 21 9 24 9" stroke="currentColor" />
+    </svg>
+  );
+}
+
+export function DoodleStamp({ className, size = 96 }: DoodleProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 96 96" fill="none" className={className}>
+      <path
+        d="M48 6C60 5 74 10 82 22C90 34 92 52 84 66C76 80 60 90 46 89C30 88 14 78 8 62C3 48 6 30 16 18C24 9 37 7 48 6Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M48 15C58 14 69 19 76 29C83 39 84 53 77 64C70 75 57 82 46 81C33 80 20 72 15 59C11 48 14 34 22 25C29 17 39 16 48 15Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeDasharray="4 3"
+      />
+    </svg>
+  );
+}
+
 export function DoodleCamera({ className, size = 40 }: DoodleProps) {
   return (
     <svg width={size} height={size} className={className} {...base}>

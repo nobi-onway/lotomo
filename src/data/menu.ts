@@ -7,6 +7,8 @@ export interface MenuItem {
   priceL?: string;
   /** Single price, used when a drink only has one size */
   price?: string;
+  /** Optional highlight sticker, e.g. "Bán chạy", "Mới", "Đặc biệt" */
+  tag?: string;
 }
 
 export interface MenuCategory {
@@ -14,6 +16,8 @@ export interface MenuCategory {
   title: string;
   /** Small note shown next to the title, e.g. "Size L" */
   note?: string;
+  /** Short editorial line under the category title */
+  subtitle?: string;
   items: MenuItem[];
 }
 
@@ -34,18 +38,21 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "best-seller",
     title: "Best Seller",
+    subtitle: "Ba cái tên được gọi nhiều nhất mỗi ngày",
     items: [
       {
         name: "Matcha Latte",
         description: "Sữa tươi, matcha",
         priceM: "25.000",
         priceL: "30.000",
+        tag: "Bán chạy",
       },
       {
         name: "Matcha Xoài",
         description: "Sữa tươi, matcha, mứt xoài",
         priceM: "30.000",
         priceL: "35.000",
+        tag: "Mới",
       },
       {
         name: "Matcha Caramel",
@@ -58,6 +65,7 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "must-try",
     title: "Must Try",
+    subtitle: "Barista gợi ý bạn thử một lần",
     items: [
       {
         name: "Creamy Matcha",
@@ -82,12 +90,14 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "matcha-fusion",
     title: "Matcha Fusion",
+    subtitle: "Matcha hoà cùng lớp topping đặc trưng",
     items: [
       {
         name: "Matcha Tiramisu",
         description: "Sữa tươi, matcha, tiramisu",
         priceM: "35.000",
         priceL: "40.000",
+        tag: "Đặc biệt",
       },
       {
         name: "Matcha Creamy Oreo",
@@ -108,7 +118,7 @@ export const menuCategories: MenuCategory[] = [
     title: "Trà Sữa Nguyên Lá",
     note: "Size L",
     items: [
-      { name: "Lục Trà Sữa Hoàng Kim", price: "25.000" },
+      { name: "Lục Trà Sữa Hoàng Kim", price: "25.000", tag: "Bán chạy" },
       { name: "Trà Sữa Hoàng Kim", price: "25.000" },
       { name: "Hồng Trà Sữa / Lục Trà Sữa", price: "20.000" },
       { name: "Trà Sữa Cacao", price: "25.000" },
@@ -120,10 +130,16 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "cacao",
     title: "Cacao",
+    subtitle: "Cacao nguyên chất, vị đậm ít ngọt",
     items: [
       { name: "Cacao Latte", priceM: "25.000", priceL: "30.000" },
       { name: "Cacao Kem Muối", priceM: "30.000", priceL: "35.000" },
-      { name: "Cacao Tiramisu", priceM: "35.000", priceL: "40.000" },
+      {
+        name: "Cacao Tiramisu",
+        priceM: "35.000",
+        priceL: "40.000",
+        tag: "Đặc biệt",
+      },
       { name: "Cacao Oatside", priceM: "30.000", priceL: "35.000" },
     ],
   },

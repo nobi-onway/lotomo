@@ -22,7 +22,8 @@
       "Bash(lsof -nP -iTCP -sTCP:LISTEN)",
       "Bash(ps *)",
       "Bash(kill 3647)",
-      "Bash(git checkout *)"
+      "Bash(git checkout *)",
+      "Bash(npm uninstall *)"
     ]
   }
 }
