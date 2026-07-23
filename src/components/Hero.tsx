@@ -1,17 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { DoodleCup } from "./icons/Doodle";
+import { motion, useReducedMotion } from "framer-motion";
+import { DoodleCup, DoodleLeaf } from "./icons/Doodle";
 
 const containerVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
+    transition: { staggerChildren: 0.07, delayChildren: 0.1 },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
@@ -19,13 +19,28 @@ const itemVariants = {
   },
 };
 
+const briefs = [
+  { tag: "Mới", text: "Ra mắt vị Matcha dâu tằm" },
+  { tag: "Sự kiện", text: "Workshop trà đạo mở cửa cuối tuần" },
+  { tag: "Ưu đãi", text: "Giờ vàng 14–16h giảm 15%" },
+];
+
+const facts = [
+  { k: "Địa chỉ", v: "123 Đường ABC, Q.1" },
+  { k: "Giờ mở", v: "7:30 – 22:00" },
+  { k: "Đặc sản", v: "Matcha trân châu đường đen" },
+  { k: "Giá", v: "Từ 25.000đ" },
+];
+
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-paper pt-28 pb-16 md:pt-24"
+      className="relative min-h-screen flex items-center overflow-hidden bg-paper pt-24 pb-16 md:pt-28"
     >
-      {/* Halftone dot texture */}
+      {/* Halftone dot texture — reads through the page like printed stock */}
       <div
         className="absolute inset-0 opacity-15"
         style={{
@@ -34,100 +49,202 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center w-full">
-        {/* Text block */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.p
-            className="font-mono uppercase tracking-widest text-orange-accent text-sm mb-5"
-            variants={itemVariants}
-          >
-            Nghệ thuật matcha thủ công
-          </motion.p>
+      <motion.div
+        className="relative z-10 w-full px-5 md:px-10 lg:px-16"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        {/* ── NAMEPLATE / MĂNG-SÉT ─────────────────────────── */}
+        <motion.div variants={itemVariants}>
+          <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[10rem_1fr_10rem] items-center gap-3 md:gap-6">
+            {/* left ear — boxed */}
+            <div className="hidden sm:block border border-ink/40 px-3 py-1.5 text-center font-mono text-[10px] uppercase leading-tight tracking-widest text-ink/55">
+              Thứ Năm
+              <br />
+              23.07.2026
+            </div>
 
-          <motion.h1
-            className="font-itim text-6xl md:text-8xl text-ink leading-[0.95] -rotate-2 origin-left"
-            variants={itemVariants}
-          >
-            Lơ Tơ Mơ
-          </motion.h1>
+            <div className="flex items-center justify-center gap-3 md:gap-5">
+              <DoodleLeaf className="hidden md:block text-matcha shrink-0" size={30} />
+              <h1 className="font-baloo font-extrabold text-center text-[13vw] leading-none text-ink sm:text-6xl md:text-8xl">
+                Lơ Tơ Mơ
+              </h1>
+              <DoodleLeaf className="hidden md:block text-matcha shrink-0 -scale-x-100" size={30} />
+            </div>
 
-          <motion.svg
-            className="mt-4 mb-6 w-40"
-            height="14"
-            viewBox="0 0 160 14"
-            variants={itemVariants}
-          >
-            <path
-              d="M2 8C12 2 22 12 32 6C42 0 52 12 62 6C72 0 82 12 92 6C102 0 112 12 122 6C132 0 142 12 152 6"
-              stroke="var(--orange-accent)"
-              strokeWidth="3"
-              fill="none"
-              strokeLinecap="round"
-            />
-          </motion.svg>
-
-          <motion.p
-            className="text-lg md:text-xl text-ink/70 max-w-md leading-relaxed mb-10"
-            variants={itemVariants}
-          >
-            Nơi hương vị truyền thống Nhật Bản hoà quyện cùng phong cách hiện
-            đại. Mỗi tách trà là một tác phẩm nghệ thuật.
-          </motion.p>
-
-          <motion.div className="flex flex-wrap gap-4" variants={itemVariants}>
-            <motion.a
-              href="#menu"
-              className="inline-block px-7 py-3 bg-orange-accent text-ink font-mono uppercase text-sm tracking-wide border-2 border-ink sticker-shadow-sm hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-all duration-150"
-            >
-              Khám Phá Thực Đơn
-            </motion.a>
-            <motion.a
-              href="#about"
-              className="inline-block px-7 py-3 border-2 border-ink text-ink font-mono uppercase text-sm tracking-wide hover:bg-ink hover:text-paper transition-colors duration-200"
-            >
-              Câu Chuyện
-            </motion.a>
-          </motion.div>
-        </motion.div>
-
-        {/* Photo placeholder block */}
-        <motion.div
-          className="relative mx-auto md:ml-auto md:mr-0"
-          initial={{ opacity: 0, scale: 0.92, rotate: 4 }}
-          animate={{ opacity: 1, scale: 1, rotate: 2 }}
-          transition={{ duration: 0.7, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          <div className="w-64 h-80 md:w-80 md:h-96 bg-matcha border-2 border-ink sticker-shadow flex items-center justify-center relative">
-            <div className="absolute inset-3 border border-dashed border-paper/40" />
-            <div className="text-center px-6">
-              <DoodleCup className="text-paper/70 mx-auto mb-3" size={56} />
-              <p className="font-mono text-paper/50 text-xs uppercase tracking-wide">
-                Ảnh sản phẩm thật
-                <br />
-                sẽ đặt ở đây
-              </p>
+            {/* right ear — boxed */}
+            <div className="hidden sm:block border border-ink/40 px-3 py-1.5 text-center font-mono text-[10px] uppercase leading-tight tracking-widest text-ink/55">
+              Số 00
+              <br />
+              Miễn phí
             </div>
           </div>
 
-          {/* Price sticker badge */}
-          <motion.div
-            className="absolute -bottom-5 -left-6 bg-paper text-ink border-2 border-ink sticker-shadow-sm px-4 py-2 -rotate-6"
-            initial={{ scale: 0, rotate: 12 }}
-            animate={{ scale: 1, rotate: -6 }}
-            transition={{ delay: 0.7, type: "spring", stiffness: 200 }}
-          >
-            <span className="font-mono text-lg">25k / 30k</span>
-          </motion.div>
+          <p className="text-center font-mono text-[10px] md:text-xs uppercase tracking-[0.35em] text-orange-accent mt-3">
+            Tạp chí Matcha đường phố · Est. 2026
+          </p>
         </motion.div>
-      </div>
+
+        {/* ── DATELINE BAR — distributed ──────────────────── */}
+        <motion.div
+          className="mt-5 border-t-2 border-b border-ink py-2 flex items-center justify-between font-mono text-[9px] md:text-[11px] uppercase tracking-wider text-ink/60"
+          variants={itemVariants}
+        >
+          <span>Vol. I · Số 00</span>
+          <span className="hidden sm:inline">Thứ Năm · 23.07.2026 · Uji—Kyoto</span>
+          <span>25.000đ</span>
+        </motion.div>
+        {/* double rule */}
+        <div className="h-[3px] bg-ink mt-[3px]" />
+
+        {/* ── TIN VẮT strip ────────────────────────────────── */}
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-3 border-b border-ink/20"
+          variants={itemVariants}
+        >
+          {briefs.map((b, i) => (
+            <div
+              key={b.tag}
+              className={`py-2.5 sm:px-4 flex items-baseline gap-2 ${
+                i > 0 ? "sm:border-l sm:border-ink/15" : ""
+              } ${i > 0 ? "border-t border-ink/10 sm:border-t-0" : ""}`}
+            >
+              <span className="font-mono text-[9px] uppercase tracking-widest text-orange-accent whitespace-nowrap">
+                {b.tag}
+              </span>
+              <span className="text-[13px] text-ink/70 leading-snug">
+                {b.text}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+
+        {/* ── LEAD ─────────────────────────────────────────── */}
+        <motion.div className="mt-7 text-center" variants={itemVariants}>
+          <h2 className="font-baloo font-extrabold text-4xl md:text-6xl lg:text-7xl text-ink leading-[0.98]">
+            Matcha Uji xuống phố
+          </h2>
+          <p className="font-itim text-lg md:text-xl text-ink/70 italic mt-3 max-w-2xl mx-auto">
+            Lơ Tơ Mơ mang trà Uji nguyên chất ra khỏi phòng trà — pha nhanh, vị
+            thật, mang đi khắp phố. Không kiểu trà đạo, kiểu phố.
+          </p>
+        </motion.div>
+
+        <div className="h-px bg-ink/20 mt-6" />
+
+        {/* ── COLUMNS ──────────────────────────────────────── */}
+        <motion.div
+          className="mt-6 grid gap-6 md:grid-cols-3 md:gap-0"
+          variants={itemVariants}
+        >
+          {/* column 1 — lead paragraph with drop cap + fact box */}
+          <div className="md:pr-7">
+            <p className="text-[15px] leading-relaxed text-ink/75 text-justify hyphens-auto first-letter:float-left first-letter:font-baloo first-letter:font-extrabold first-letter:text-6xl first-letter:leading-[0.7] first-letter:pr-2 first-letter:pt-1 first-letter:text-matcha">
+              Lơ Tơ Mơ mở ra giữa lòng phố với một ý niệm giản dị: đưa matcha Uji
+              ra khỏi những nghi thức rườm rà, đặt vào nhịp sống thường ngày.
+              Không phòng trà, không nghi lễ — chỉ còn vị trà thật và ly nước mát
+              mang theo bên mình, từ sáng sớm tới tối muộn.
+            </p>
+
+            {/* fact box / infobox */}
+            <div className="mt-5 border-2 border-ink">
+              <div className="bg-ink text-paper px-3 py-1 font-mono text-[10px] uppercase tracking-widest">
+                Thông tin
+              </div>
+              <dl className="px-3 py-2.5 space-y-1.5">
+                {facts.map((f) => (
+                  <div
+                    key={f.k}
+                    className="flex items-baseline gap-2 text-[13px]"
+                  >
+                    <dt className="font-mono text-[10px] uppercase tracking-wide text-ink/45 whitespace-nowrap">
+                      {f.k}
+                    </dt>
+                    <dd className="flex-1 text-right text-ink/80">{f.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
+          {/* column 2 — continuation + pull quote */}
+          <div className="md:px-7 md:border-l md:border-ink/15">
+            <p className="text-[15px] leading-relaxed text-ink/75 text-justify hyphens-auto">
+              Mỗi mẻ được đánh thủ công, matcha nhập trực tiếp từ Uji, Kyoto.
+              Trân châu đường đen nấu mới mỗi ngày, sữa tươi nguyên kem, không bột
+              kem — đậm vị, cân bằng và luôn tươi.
+            </p>
+            <blockquote className="mt-5 border-l-2 border-orange-accent pl-4 font-baloo font-bold text-xl md:text-2xl text-ink leading-snug">
+              “Vị Uji thật,
+              <br />
+              nhịp sống phố.”
+            </blockquote>
+          </div>
+
+          {/* column 3 — lead photo */}
+          <div className="md:pl-7 md:border-l md:border-ink/15">
+            <figure>
+              <div className="relative aspect-[4/3] bg-matcha border-2 border-ink flex items-center justify-center overflow-hidden">
+                <div className="absolute inset-2 border border-dashed border-paper/40" />
+                {/* printed halftone over the photo */}
+                <div
+                  className="absolute inset-0 opacity-25 mix-blend-multiply"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(var(--ink) 1px, transparent 1px)",
+                    backgroundSize: "5px 5px",
+                  }}
+                />
+                <div className="relative text-center px-3">
+                  <DoodleCup className="text-paper/70 mx-auto mb-1.5" size={44} />
+                  <p className="font-mono text-paper/50 text-[10px] uppercase tracking-wide">
+                    Ảnh bìa
+                  </p>
+                </div>
+                {/* price sticker */}
+                <div className="absolute -top-3 -right-3 bg-paper text-ink border-2 border-ink sticker-shadow-sm px-2.5 py-1 rotate-6 z-10">
+                  <span className="font-mono text-sm">59k</span>
+                </div>
+              </div>
+              <figcaption className="font-mono text-[10px] leading-snug text-ink/50 mt-1.5 border-t border-ink/10 pt-1.5">
+                Ảnh: Ly signature — matcha trân châu đường đen.
+                <span className="block text-ink/35 mt-0.5">
+                  Ảnh: L.T.M · minh hoạ
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </motion.div>
+
+        {/* ── FOLIO / FOOTER ───────────────────────────────── */}
+        <motion.div
+          className="mt-8 pt-4 border-t-2 border-ink flex flex-col sm:flex-row items-center justify-between gap-4"
+          variants={itemVariants}
+        >
+          <div className="flex items-center gap-5">
+            <a
+              href="#menu"
+              className="inline-flex items-center gap-2 bg-ink text-paper px-6 py-2.5 font-mono uppercase text-xs tracking-widest hover:bg-matcha transition-colors duration-200"
+            >
+              Xem thực đơn <span aria-hidden>→</span>
+            </a>
+            <a
+              href="#about"
+              className="inline-flex items-center gap-1.5 py-2.5 font-mono uppercase text-xs tracking-widest text-ink border-b-2 border-ink hover:text-matcha hover:border-matcha transition-colors duration-200"
+            >
+              Câu chuyện
+            </a>
+          </div>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-ink/40">
+            Xem tiếp trang 04 → <span className="text-ink/25">·</span> Trang 01
+          </p>
+        </motion.div>
+      </motion.div>
 
       {/* Scroll indicator */}
       <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
@@ -137,8 +254,12 @@ export default function Hero() {
         </span>
         <motion.div
           className="w-px h-10 bg-gradient-to-b from-orange-accent to-transparent"
-          animate={{ scaleY: [1, 0.5, 1], opacity: [0.6, 0.3, 0.6] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          animate={reduceMotion ? undefined : { scaleY: [1, 0.5, 1], opacity: [0.6, 0.3, 0.6] }}
+          transition={
+            reduceMotion
+              ? undefined
+              : { duration: 2, repeat: Infinity, ease: "easeInOut" }
+          }
         />
       </motion.div>
     </section>

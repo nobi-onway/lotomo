@@ -7,6 +7,7 @@ import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WaveDivider from "@/components/WaveDivider";
+import TornEdge from "@/components/TornEdge";
 import GameSelector from "@/components/games/GameSelector";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <TornEdge />
         <About />
         <WaveDivider from="#f2ecdd" to="#026b33" />
         <FeaturedDrink />
