@@ -39,12 +39,8 @@ const games = [
   },
 ];
 
-// Dark sections: home (Hero), featured-drink, footer
-const DARK_SELECTORS = [
-  "#home",
-  "#featured-drink",
-  "footer",
-];
+// Dark sections: only the footer (ink) now — the rest are paper
+const DARK_SELECTORS = ["footer"];
 
 function useOnDarkBackground() {
   const [onDark, setOnDark] = useState(true);
