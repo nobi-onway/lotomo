@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { DoodleCup, DoodleLeaf } from "./icons/Doodle";
+import { facts, isOpen, quotes, WEEKDAYS } from "@/data/hero";
 
 const containerVariants = {
   hidden: {},
@@ -19,21 +21,20 @@ const itemVariants = {
   },
 };
 
-const briefs = [
-  { tag: "Mới", text: "Ra mắt vị Matcha dâu tằm" },
-  { tag: "Sự kiện", text: "Workshop trà đạo mở cửa cuối tuần" },
-  { tag: "Ưu đãi", text: "Giờ vàng 14–16h giảm 15%" },
-];
-
-const facts = [
-  { k: "Địa chỉ", v: "123 Đường ABC, Q.1" },
-  { k: "Giờ mở", v: "7:30 – 22:00" },
-  { k: "Đặc sản", v: "Matcha trân châu đường đen" },
-  { k: "Giá", v: "Từ 25.000đ" },
-];
+const pad = (n: number) => String(n).padStart(2, "0");
+const fmtDate = (d: Date) =>
+  `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+const fmtTime = (d: Date) =>
+  `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
+  const [now, setNow] = useState<Date>(() => new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <section
@@ -58,11 +59,11 @@ export default function Hero() {
         {/* ── NAMEPLATE / MĂNG-SÉT ─────────────────────────── */}
         <motion.div variants={itemVariants}>
           <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[10rem_1fr_10rem] items-center gap-3 md:gap-6">
-            {/* left ear — boxed */}
+            {/* left ear — live date */}
             <div className="hidden sm:block border border-ink/40 px-3 py-1.5 text-center font-mono text-[10px] uppercase leading-tight tracking-widest text-ink/55">
-              Thứ Năm
+              <span suppressHydrationWarning>{WEEKDAYS[now.getDay()]}</span>
               <br />
-              23.07.2026
+              <span suppressHydrationWarning>{fmtDate(now)}</span>
             </div>
 
             <div className="flex items-center justify-center gap-3 md:gap-5">
@@ -73,11 +74,11 @@ export default function Hero() {
               <DoodleLeaf className="hidden md:block text-matcha shrink-0 -scale-x-100" size={30} />
             </div>
 
-            {/* right ear — boxed */}
+            {/* right ear */}
             <div className="hidden sm:block border border-ink/40 px-3 py-1.5 text-center font-mono text-[10px] uppercase leading-tight tracking-widest text-ink/55">
               Số 00
               <br />
-              Miễn phí
+              Khởi đầu mới
             </div>
           </div>
 
@@ -86,35 +87,59 @@ export default function Hero() {
           </p>
         </motion.div>
 
-        {/* ── DATELINE BAR — distributed ──────────────────── */}
+        {/* ── DATELINE BAR — live clock + open status ─────── */}
         <motion.div
           className="mt-5 border-t-2 border-b border-ink py-2 flex items-center justify-between font-mono text-[9px] md:text-[11px] uppercase tracking-wider text-ink/60"
           variants={itemVariants}
         >
-          <span>Vol. I · Số 00</span>
-          <span className="hidden sm:inline">Thứ Năm · 23.07.2026 · Uji—Kyoto</span>
-          <span>25.000đ</span>
+          <span className="hidden sm:inline-block bg-matcha text-paper px-2 py-0.5 leading-none">
+            100% Matcha Uji
+          </span>
+
+          <span className="inline-flex items-center tabular-nums">
+            <motion.span
+              className="inline-block w-1.5 h-1.5 rounded-full bg-orange-accent mr-1.5"
+              animate={reduceMotion ? undefined : { opacity: [1, 0.2, 1] }}
+              transition={
+                reduceMotion
+                  ? undefined
+                  : { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
+              }
+            />
+            <span suppressHydrationWarning>{fmtTime(now)}</span>
+          </span>
+
+          <span
+            suppressHydrationWarning
+            className={`inline-block px-2 py-0.5 leading-none ${
+              isOpen(now)
+                ? "bg-matcha text-paper"
+                : "bg-orange-accent text-ink"
+            }`}
+          >
+            {isOpen(now) ? "Đang mở cửa" : "Đã đóng cửa"}
+          </span>
         </motion.div>
         {/* double rule */}
         <div className="h-[3px] bg-ink mt-[3px]" />
 
-        {/* ── TIN VẮT strip ────────────────────────────────── */}
+        {/* ── CHÂM NGÔN ribbon ─────────────────────────────── */}
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-3 border-b border-ink/20"
           variants={itemVariants}
         >
-          {briefs.map((b, i) => (
+          {quotes.map((q, i) => (
             <div
-              key={b.tag}
-              className={`py-2.5 sm:px-4 flex items-baseline gap-2 ${
+              key={i}
+              className={`py-2.5 px-2 sm:px-4 flex items-center justify-center gap-2 text-center ${
                 i > 0 ? "sm:border-l sm:border-ink/15" : ""
               } ${i > 0 ? "border-t border-ink/10 sm:border-t-0" : ""}`}
             >
-              <span className="font-mono text-[9px] uppercase tracking-widest text-orange-accent whitespace-nowrap">
-                {b.tag}
+              <span aria-hidden className="shrink-0">
+                <DoodleLeaf className="text-matcha" size={16} />
               </span>
-              <span className="text-[13px] text-ink/70 leading-snug">
-                {b.text}
+              <span className="font-itim italic text-[14px] text-ink/70 leading-snug">
+                “{q}”
               </span>
             </div>
           ))}
