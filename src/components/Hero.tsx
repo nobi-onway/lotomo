@@ -66,13 +66,51 @@ export default function Hero() {
               <span suppressHydrationWarning>{fmtDate(now)}</span>
             </div>
 
-            <div className="flex items-center justify-center gap-3 md:gap-5">
-              <DoodleLeaf className="hidden md:block text-matcha shrink-0" size={30} />
-              <h1 className="font-baloo font-extrabold text-center text-[13vw] leading-none text-ink sm:text-6xl md:text-8xl">
+            <h1 className="relative font-baloo font-extrabold text-center text-[13vw] leading-none text-ink sm:text-6xl md:text-8xl">
+              {/* horizontal ink-drag filter */}
+              <svg width="0" height="0" aria-hidden className="absolute">
+                <defs>
+                  <filter
+                    id="ink-smear"
+                    x="-30%"
+                    y="-20%"
+                    width="170%"
+                    height="140%"
+                  >
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="9 0.7" />
+                  </filter>
+                </defs>
+              </svg>
+
+              {/* base letters — crisp on the left, thinning to the right */}
+              <span
+                className="relative"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90deg, var(--ink) 0%, var(--ink) 42%, rgba(22,21,15,0.45) 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  color: "transparent",
+                }}
+              >
                 Lơ Tơ Mơ
-              </h1>
-              <DoodleLeaf className="hidden md:block text-matcha shrink-0 -scale-x-100" size={30} />
-            </div>
+              </span>
+
+              {/* smeared ink dragged over the right half */}
+              <span
+                aria-hidden
+                className="absolute inset-0 text-center text-ink"
+                style={{
+                  filter: "url(#ink-smear)",
+                  WebkitMaskImage:
+                    "linear-gradient(90deg, transparent 30%, #000 78%)",
+                  maskImage:
+                    "linear-gradient(90deg, transparent 30%, #000 78%)",
+                }}
+              >
+                Lơ Tơ Mơ
+              </span>
+            </h1>
 
             {/* right ear */}
             <div className="hidden sm:block border border-ink/40 px-3 py-1.5 text-center font-mono text-[10px] uppercase leading-tight tracking-widest text-ink/55">
