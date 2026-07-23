@@ -33,27 +33,44 @@ const socials = [
   },
 ];
 
+const contents = [
+  { n: "01", label: "Trang chủ", href: "#home", page: "Tr.01" },
+  { n: "02", label: "Thực đơn", href: "#menu", page: "Tr.06" },
+  { n: "03", label: "Không gian", href: "#gallery", page: "Tr.12" },
+  { n: "04", label: "Liên hệ", href: "#contact", page: "Tr.16" },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-green-deeper text-paper py-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <StaggerParent className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* Brand */}
+    <footer className="bg-ink text-paper overflow-hidden">
+      <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6 py-14">
+        {/* colophon marginalia */}
+        <div className="flex items-center justify-between border-b border-paper/20 pb-2 font-mono text-[10px] uppercase tracking-widest text-paper/40">
+          <span>Colophon</span>
+          <span className="hidden sm:inline">Ấn phẩm số 00</span>
+          <span>Thủ Đức · 2026</span>
+        </div>
+
+        <StaggerParent className="grid md:grid-cols-3 gap-12 mt-10">
+          {/* masthead */}
           <StaggerItem>
-            <h3 className="font-baloo font-extrabold text-3xl tracking-wide mb-4 -rotate-2 inline-block">
+            <h3 className="font-baloo font-extrabold text-3xl tracking-wide -rotate-2 inline-block">
               Lơ Tơ Mơ
             </h3>
-            <p className="text-paper/60 text-base leading-relaxed max-w-xs mb-6">
-              Nghệ thuật matcha thủ công Nhật Bản. Mỗi tách trà là một hành
-              trình cảm xúc.
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-orange-accent mt-2">
+              Tạp chí Matcha đường phố
             </p>
-            <div className="flex gap-3">
+            <p className="text-paper/55 text-sm leading-relaxed max-w-xs mt-4">
+              Matcha Uji nguyên chất, pha kiểu đường phố. Đậm vị, mát lạnh, mang
+              đi khắp mọi nẻo.
+            </p>
+            <div className="flex gap-3 mt-6">
               {socials.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
                   aria-label={social.name}
-                  className="w-9 h-9 rounded-full border-2 border-paper/30 flex items-center justify-center text-paper/60 hover:bg-orange-accent hover:text-ink hover:border-orange-accent transition-all duration-300"
+                  className="w-9 h-9 border-2 border-paper/30 flex items-center justify-center text-paper/60 hover:bg-orange-accent hover:text-ink hover:border-orange-accent transition-colors duration-200"
                 >
                   {social.icon}
                 </a>
@@ -61,63 +78,56 @@ export default function Footer() {
             </div>
           </StaggerItem>
 
-          {/* Quick links */}
+          {/* contents / mục lục */}
           <StaggerItem>
-            <h4 className="font-mono uppercase text-sm tracking-wide mb-4 text-orange-accent">
-              Liên Kết
+            <h4 className="font-mono uppercase text-[11px] tracking-widest text-paper/40 mb-4">
+              Mục lục
             </h4>
-            <ul className="space-y-2">
-              {[
-                { href: "#home", label: "Trang Chủ" },
-                { href: "#about", label: "Câu Chuyện" },
-                { href: "#menu", label: "Thực Đơn" },
-                { href: "#gallery", label: "Không Gian" },
-                { href: "#contact", label: "Liên Hệ" },
-              ].map((link) => (
-                <li key={link.href}>
+            <ul className="space-y-2.5">
+              {contents.map((c) => (
+                <li key={c.href}>
                   <a
-                    href={link.href}
-                    className="text-paper/60 hover:text-orange-accent transition-colors text-base"
+                    href={c.href}
+                    className="group flex items-baseline gap-2 text-[15px] text-paper/70 hover:text-paper transition-colors"
                   >
-                    {link.label}
+                    <span className="font-mono text-orange-accent">{c.n}</span>
+                    <span>{c.label}</span>
+                    <span className="flex-1 border-b border-dotted border-paper/25 group-hover:border-paper/50 mb-1" />
+                    <span className="font-mono text-[11px] text-paper/35">
+                      {c.page}
+                    </span>
                   </a>
                 </li>
               ))}
             </ul>
           </StaggerItem>
 
-          {/* Newsletter */}
+          {/* subscribe */}
           <StaggerItem>
-            <h4 className="font-mono uppercase text-sm tracking-wide mb-4 text-orange-accent">
-              Nhận Ưu Đãi
+            <h4 className="font-mono uppercase text-[11px] tracking-widest text-paper/40 mb-4">
+              Đặt số mới
             </h4>
-            <p className="text-paper/60 text-base mb-4">
-              Đăng ký để nhận thông tin ưu đãi và sự kiện mới nhất
+            <p className="text-paper/55 text-sm mb-4">
+              Để lại email để nhận số mới, ưu đãi và sự kiện của Lơ Tơ Mơ.
             </p>
             <div className="flex gap-2">
               <input
                 type="email"
                 placeholder="Email của bạn"
-                className="flex-1 px-4 py-2.5 bg-transparent text-base text-paper placeholder:text-paper/40 border-2 border-paper/30 focus:outline-none focus:border-orange-accent transition-colors"
+                className="flex-1 min-w-0 px-4 py-2.5 bg-transparent text-sm text-paper placeholder:text-paper/35 border-2 border-paper/30 focus:outline-none focus:border-orange-accent transition-colors"
               />
-              <motion.button
-                className="px-5 py-2.5 bg-orange-accent text-ink font-mono uppercase text-sm border-2 border-ink sticker-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-150"
-              >
+              <motion.button className="px-5 py-2.5 bg-orange-accent text-ink font-mono uppercase text-sm border-2 border-ink hover:opacity-90 transition-opacity">
                 Gửi
               </motion.button>
             </div>
           </StaggerItem>
         </StaggerParent>
 
-        {/* Bottom bar */}
+        {/* bottom bar */}
         <Reveal>
-          <div className="border-t-2 border-paper/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="font-mono text-paper/40 text-xs">
-              &copy; 2026 Lơ Tơ Mơ. Tất cả quyền được bảo lưu.
-            </p>
-            <p className="font-mono text-paper/30 text-xs">
-              Thiết kế với tình yêu và matcha
-            </p>
+          <div className="border-t-2 border-paper/20 mt-12 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-widest text-paper/40">
+            <p>&copy; 2026 Lơ Tơ Mơ · Tất cả quyền được bảo lưu</p>
+            <p className="text-paper/30">In thủ công tại Thủ Đức · Số 00</p>
           </div>
         </Reveal>
       </div>

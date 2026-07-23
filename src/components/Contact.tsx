@@ -1,8 +1,11 @@
 "use client";
 
-import { Reveal, fadeLeft, fadeRight } from "./Motion";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { DoodlePin, ZigzagLine } from "./icons/Doodle";
+import { Reveal, fadeLeft, fadeRight } from "./Motion";
+import { DoodlePin } from "./icons/Doodle";
+import { contactInfo } from "@/data/contact";
+import { isOpen } from "@/data/hero";
 
 const socials = [
   {
@@ -35,78 +38,87 @@ const socials = [
 ];
 
 export default function Contact() {
+  const [now, setNow] = useState<Date>(() => new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const open = isOpen(now);
+
   return (
-    <section id="contact" className="py-24 md:py-32 bg-paper overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Section header */}
-        <Reveal className="text-center mb-16">
-          <p className="font-mono uppercase tracking-widest text-orange-accent text-sm mb-3">
-            Liên Hệ
-          </p>
-          <h2 className="font-baloo font-extrabold text-4xl md:text-5xl text-ink">
-            Ghé Thăm Lơ Tơ Mơ
-          </h2>
-          <div className="w-12 h-1 bg-matcha mx-auto mt-6" />
+    <section id="contact" className="py-20 md:py-28 bg-paper overflow-hidden">
+      <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6">
+        {/* ── FOLIO HEADER ─────────────────────────────────── */}
+        <Reveal>
+          <div className="flex items-center justify-between border-b-2 border-ink pb-2 font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-ink/50">
+            <span>Trang 16 · Liên hệ</span>
+            <span className="hidden sm:inline">Lơ Tơ Mơ · Số 00</span>
+            <span>Ghé thăm</span>
+          </div>
+          <div className="h-[3px] bg-ink mt-[3px]" />
         </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Info */}
-          <Reveal variants={fadeLeft}>
-            <div className="space-y-8">
-              <div>
-                <h3 className="font-baloo font-bold text-xl text-ink mb-3">
-                  Địa Chỉ
-                </h3>
-                <ZigzagLine className="text-matcha w-16 mb-3" />
-                <p className="text-ink/60 text-lg leading-relaxed">
-                  123 Đường ABC, Quận 1
-                  <br />
-                  TP. Hồ Chí Minh, Việt Nam
-                </p>
-              </div>
+        {/* ── HEAD ─────────────────────────────────────────── */}
+        <Reveal className="mt-8 text-center">
+          <p className="font-mono uppercase tracking-[0.25em] text-orange-accent text-xs mb-3">
+            Liên hệ
+          </p>
+          <h2 className="font-baloo font-extrabold text-4xl md:text-6xl text-ink leading-[0.98]">
+            Ghé thăm Lơ Tơ Mơ
+          </h2>
+          <p className="font-itim italic text-lg text-ink/60 mt-3">
+            Một góc phố ở Thủ Đức, mở cửa mỗi chiều tối.
+          </p>
+        </Reveal>
 
-              <div>
-                <h3 className="font-baloo font-bold text-xl text-ink mb-3">
-                  Giờ Mở Cửa
-                </h3>
-                <ZigzagLine className="text-matcha w-16 mb-3" />
-                <div className="space-y-2 font-mono text-ink/60 text-base">
-                  <div className="flex justify-between max-w-xs">
-                    <span>Thứ 2 - Thứ 6</span>
-                    <span className="text-orange-accent">7:30 - 22:00</span>
-                  </div>
-                  <div className="flex justify-between max-w-xs">
-                    <span>Thứ 7 - Chủ Nhật</span>
-                    <span className="text-orange-accent">8:00 - 23:00</span>
-                  </div>
+        {/* ── BODY ─────────────────────────────────────────── */}
+        <div className="mt-10 grid md:grid-cols-2 gap-10 md:gap-0">
+          {/* left — directory */}
+          <Reveal variants={fadeLeft} className="md:pr-10">
+            <dl className="border-t-2 border-ink">
+              {contactInfo.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-baseline justify-between gap-4 py-3 border-b border-ink/10"
+                >
+                  <dt className="font-mono text-[11px] uppercase tracking-widest text-ink/45 shrink-0">
+                    {item.label}
+                  </dt>
+                  <dd className="text-[15px] text-ink/80 text-right flex items-center gap-2 flex-wrap justify-end">
+                    <span>{item.value}</span>
+                    {item.live && (
+                      <span
+                        suppressHydrationWarning
+                        className={`inline-block px-2 py-0.5 leading-none font-mono text-[9px] uppercase tracking-wide ${
+                          open ? "bg-matcha text-paper" : "bg-orange-accent text-ink"
+                        }`}
+                      >
+                        {open ? "Đang mở" : "Đã đóng"}
+                      </span>
+                    )}
+                  </dd>
                 </div>
-              </div>
+              ))}
+            </dl>
 
-              <div>
-                <h3 className="font-baloo font-bold text-xl text-ink mb-3">
-                  Liên Hệ
-                </h3>
-                <ZigzagLine className="text-matcha w-16 mb-3" />
-                <div className="space-y-2 font-mono text-ink/60 text-base">
-                  <p>Điện thoại: 0123 456 789</p>
-                  <p>Email: hello@lotomo.vn</p>
-                </div>
-              </div>
-
-              {/* Social links with real icons */}
-              <div className="flex gap-4 pt-4">
+            {/* socials */}
+            <div className="mt-8">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-ink/45 mb-3">
+                Theo dõi
+              </p>
+              <div className="flex gap-3">
                 {socials.map((social, i) => (
                   <motion.a
                     key={social.name}
                     href={social.href}
                     aria-label={social.name}
-                    className="w-11 h-11 rounded-full border-2 border-ink flex items-center justify-center text-ink hover:bg-orange-accent transition-colors duration-300"
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    whileTap={{ scale: 0.9 }}
-                    initial={{ opacity: 0, y: 20 }}
+                    className="w-11 h-11 border-2 border-ink flex items-center justify-center text-ink sticker-shadow-sm hover:bg-orange-accent hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all duration-150"
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.6 + i * 0.1 }}
+                    transition={{ delay: 0.3 + i * 0.1 }}
                   >
                     {social.icon}
                   </motion.a>
@@ -115,22 +127,48 @@ export default function Contact() {
             </div>
           </Reveal>
 
-          {/* Map */}
-          <Reveal variants={fadeRight}>
-            <div className="bg-matcha border-2 border-ink sticker-shadow relative overflow-hidden">
-              <div className="absolute inset-3 border border-dashed border-paper/40" />
-              <div className="w-full h-full min-h-[400px] flex items-center justify-center">
-                <div className="text-center">
-                  <DoodlePin className="mx-auto text-paper/70 mb-3" size={40} />
-                  <p className="font-mono text-paper/60 text-sm uppercase tracking-wide">
+          {/* right — map */}
+          <Reveal
+            variants={fadeRight}
+            className="md:pl-10 md:border-l md:border-ink/15"
+          >
+            <figure>
+              <div className="relative aspect-[4/3] bg-matcha border-2 border-ink overflow-hidden flex items-center justify-center">
+                <div className="absolute inset-3 border border-dashed border-paper/40" />
+                <div
+                  className="absolute inset-0 opacity-25 mix-blend-multiply"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(var(--ink) 1px, transparent 1px)",
+                    backgroundSize: "5px 5px",
+                  }}
+                />
+                <div className="relative text-center">
+                  <DoodlePin className="mx-auto text-paper/70 mb-2" size={40} />
+                  <p className="font-mono text-paper/60 text-xs uppercase tracking-wide">
                     Bản đồ sẽ hiển thị tại đây
                   </p>
-                  <p className="font-mono text-paper/40 text-xs mt-1">
+                  <p className="font-mono text-paper/40 text-[10px] mt-1">
                     Google Maps Embed
                   </p>
                 </div>
+
+                {/* location stamp */}
+                <div className="absolute -top-3 -right-3 bg-paper text-ink border-2 border-ink sticker-shadow-sm px-2.5 py-1 rotate-6">
+                  <span className="font-mono text-sm">Thủ Đức</span>
+                </div>
               </div>
-            </div>
+              <figcaption className="font-mono text-[10px] leading-snug text-ink/50 mt-2 border-t border-ink/10 pt-1.5">
+                Bản đồ: Google Maps · vị trí quán tại Thủ Đức.
+              </figcaption>
+            </figure>
+
+            <a
+              href="#"
+              className="mt-4 inline-flex items-center gap-2 bg-ink text-paper px-6 py-2.5 font-mono uppercase text-xs tracking-widest hover:bg-matcha transition-colors duration-200"
+            >
+              Chỉ đường <span aria-hidden>→</span>
+            </a>
           </Reveal>
         </div>
       </div>
