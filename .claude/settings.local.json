@@ -23,7 +23,9 @@
       "Bash(ps *)",
       "Bash(kill 3647)",
       "Bash(git checkout *)",
-      "Bash(npm uninstall *)"
+      "Bash(npm uninstall *)",
+      "Bash(npx eslint *)",
+      "Skill(claude-in-chrome)"
     ]
   }
 }

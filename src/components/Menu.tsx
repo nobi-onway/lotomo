@@ -2,6 +2,7 @@
 
 import { Reveal, StaggerParent, StaggerItem, fadeUp, motion } from "./Motion";
 import { DoodleLeaf } from "./icons/Doodle";
+import { CornerCropMarks } from "./PrintMarks";
 import {
   menuCategories,
   toppings,
@@ -25,19 +26,6 @@ const numberOf = Object.fromEntries(
 const hasSignature = menuCategories.some((c) =>
   c.items.some((it) => it.signature)
 );
-
-/* print-style crosshair registration mark */
-function CropMark({ className }: { className: string }) {
-  return (
-    <span
-      aria-hidden
-      className={`pointer-events-none absolute w-3 h-3 ${className}`}
-    >
-      <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-ink/40" />
-      <span className="absolute top-1/2 left-0 w-full h-px -translate-y-1/2 bg-ink/40" />
-    </span>
-  );
-}
 
 function ItemRow({ item }: { item: MenuItem }) {
   return (
@@ -120,10 +108,7 @@ export default function Menu() {
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6">
         {/* framed "printed piece" with corner crop marks */}
         <div className="relative border border-ink/15 px-6 py-12 md:px-14 md:py-16">
-          <CropMark className="top-0 left-0 -translate-x-1/2 -translate-y-1/2" />
-          <CropMark className="top-0 right-0 translate-x-1/2 -translate-y-1/2" />
-          <CropMark className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
-          <CropMark className="bottom-0 right-0 translate-x-1/2 translate-y-1/2" />
+          <CornerCropMarks />
 
           {/* printer's marginalia */}
           <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-ink/35 mb-8">

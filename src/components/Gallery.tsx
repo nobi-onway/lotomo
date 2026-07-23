@@ -1,112 +1,184 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "./Motion";
-import { motion } from "framer-motion";
-import { DoodleCamera, ZigzagLine } from "./icons/Doodle";
-
-const panelStyles = [
-  { bg: "bg-matcha", text: "text-paper" },
-  { bg: "bg-paper", text: "text-ink" },
-  { bg: "bg-green-deeper", text: "text-paper" },
-];
+import { DoodleCamera } from "./icons/Doodle";
 
 const galleryItems = [
-  {
-    title: "Nghệ thuật pha chế",
-    subtitle: "Thủ công tỉ mỉ",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    title: "Không gian toà nhà",
-    subtitle: "Yên bình và thư giãn",
-    aspect: "aspect-square",
-  },
-  {
-    title: "Nguyên liệu tươi",
-    subtitle: "Nhập khẩu từ Nhật Bản",
-    aspect: "aspect-[4/5]",
-  },
-  {
-    title: "Matcha Latte Art",
-    subtitle: "Từng chi tiết đều là nghệ thuật",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    title: "Workshop & Sự Kiện",
-    subtitle: "Trải nghiệm văn hoá trà đạo",
-    aspect: "aspect-square",
-  },
-  {
-    title: "Góc nhỏ bình yên",
-    subtitle: "Nơi thời gian chậm lại",
-    aspect: "aspect-[4/5]",
-  },
+  { title: "Pha chế", subtitle: "Thủ công tỉ mỉ" },
+  { title: "Không gian", subtitle: "Yên bình" },
+  { title: "Nguyên liệu", subtitle: "Nhập từ Uji" },
+  { title: "Latte art", subtitle: "Từng chi tiết" },
+  { title: "Workshop", subtitle: "Trải nghiệm trà" },
+  { title: "Góc nhỏ", subtitle: "Phố chậm lại" },
 ];
 
-export default function Gallery() {
+type Dir = "left" | "right";
+
+/* 35mm sprocket perforations — evenly spaced rounded holes, gently rolling */
+function Sprockets({ dir, animate }: { dir: Dir; animate: boolean }) {
   return (
-    <section id="gallery" className="py-24 md:py-32 bg-paper overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Section header */}
-        <Reveal className="text-center mb-16">
-          <p className="font-mono uppercase tracking-widest text-orange-accent text-sm mb-3">
-            Không Gian
-          </p>
-          <h2 className="font-baloo font-extrabold text-4xl md:text-5xl text-ink">
-            Khoảnh Khắc Tại Lơ Tơ Mơ
-          </h2>
-          <ZigzagLine className="text-matcha w-28 mx-auto mt-6" />
+    <motion.div
+      aria-hidden
+      className="h-[9px]"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 5px 3.5px at center, rgba(22,21,15,0.8) 55%, transparent 58%)",
+        backgroundSize: "17px 100%",
+        backgroundPosition: "center",
+      }}
+      animate={
+        animate
+          ? { backgroundPositionX: dir === "left" ? ["0px", "-170px"] : ["0px", "170px"] }
+          : undefined
+      }
+      transition={
+        animate
+          ? { duration: 9, repeat: Infinity, ease: "linear" }
+          : undefined
+      }
+    />
+  );
+}
+
+function Frame({
+  item,
+  code,
+}: {
+  item: { title: string; subtitle: string };
+  code: string;
+}) {
+  return (
+    <div className="w-44 sm:w-52 shrink-0">
+      <div className="relative aspect-[3/2] bg-matcha overflow-hidden">
+        {/* printed halftone */}
+        <div
+          className="absolute inset-0 opacity-25 mix-blend-multiply"
+          style={{
+            backgroundImage: "radial-gradient(var(--ink) 1px, transparent 1px)",
+            backgroundSize: "5px 5px",
+          }}
+        />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <DoodleCamera className="text-paper/50" size={26} />
+        </div>
+      </div>
+
+      {/* film-edge caption */}
+      <div className="mt-1.5 flex items-baseline gap-1.5 leading-none">
+        <span className="font-mono text-[9px] text-orange-accent shrink-0">
+          {code}
+        </span>
+        <span className="font-mono text-[9px] uppercase tracking-wide text-ink/50 truncate">
+          {item.title}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function FilmStrip({
+  items,
+  dir,
+  rotate,
+  animate,
+}: {
+  items: typeof galleryItems;
+  dir: Dir;
+  rotate: string;
+  animate: boolean;
+}) {
+  const track = [...items, ...items];
+  return (
+    <div
+      className={`bg-white border border-ink/10 rounded-sm px-4 pt-2.5 pb-3 shadow-[0_12px_28px_-12px_rgba(22,21,15,0.3)] ${rotate}`}
+    >
+      {/* film-edge print */}
+      <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.22em] text-orange-accent/80 px-0.5 pb-1.5">
+        <span>Lơ Tơ Mơ 400</span>
+        <span>Cuộn 01 ▸ Không gian</span>
+      </div>
+
+      <Sprockets dir={dir} animate={animate} />
+
+      {/* scrolling frames */}
+      <div className="overflow-hidden my-2.5">
+        <motion.div
+          className="flex gap-[3px] w-max"
+          animate={
+            animate
+              ? { x: dir === "left" ? ["0%", "-50%"] : ["-50%", "0%"] }
+              : undefined
+          }
+          transition={
+            animate
+              ? { duration: 45, repeat: Infinity, ease: "linear" }
+              : undefined
+          }
+        >
+          {track.map((item, i) => (
+            <Frame
+              key={i}
+              item={item}
+              code={`${12 + (i % items.length)}A`}
+            />
+          ))}
+        </motion.div>
+      </div>
+
+      <Sprockets dir={dir} animate={animate} />
+    </div>
+  );
+}
+
+export default function Gallery() {
+  const reduceMotion = useReducedMotion();
+  const animate = !reduceMotion;
+
+  return (
+    <section id="gallery" className="py-20 md:py-28 bg-paper overflow-hidden">
+      <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6">
+        {/* ── FOLIO HEADER ─────────────────────────────────── */}
+        <Reveal>
+          <div className="flex items-center justify-between border-b-2 border-ink pb-2 font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-ink/50">
+            <span>Trang 12 · Không gian</span>
+            <span className="hidden sm:inline">Lơ Tơ Mơ · Số 00</span>
+            <span>Chuyên mục · Ảnh</span>
+          </div>
+          <div className="h-[3px] bg-ink mt-[3px]" />
         </Reveal>
 
-        {/* Masonry grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
-          {galleryItems.map((item, i) => {
-            const style = panelStyles[i % panelStyles.length];
-            return (
-              <Reveal
-                key={i}
-                variants={{
-                  hidden: { opacity: 0, scale: 0.9, rotate: i % 2 === 0 ? -2 : 2 },
-                  visible: { opacity: 1, scale: 1, rotate: i % 2 === 0 ? -1 : 1 },
-                }}
-                delay={i * 0.08}
-                className="break-inside-avoid"
-              >
-                <motion.div
-                  className={`group relative ${item.aspect} ${style.bg} border-2 border-ink sticker-shadow overflow-hidden cursor-pointer`}
-                  whileHover={{ rotate: 0 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/70 transition-all duration-300 flex items-end p-6">
-                    <div className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                      <h3 className="font-baloo font-bold text-paper text-xl">
-                        {item.title}
-                      </h3>
-                      <p className="font-mono text-orange-accent text-sm mt-1">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
+        {/* ── HEAD ─────────────────────────────────────────── */}
+        <Reveal className="mt-8 text-center">
+          <p className="font-mono uppercase tracking-[0.25em] text-orange-accent text-xs mb-3">
+            Không gian
+          </p>
+          <h2 className="font-baloo font-extrabold text-4xl md:text-6xl text-ink leading-[0.98]">
+            Khoảnh khắc tại Lơ Tơ Mơ
+          </h2>
+          <p className="font-itim italic text-lg text-ink/60 mt-3">
+            Một cuộn phim ghi lại những góc nhỏ của quán.
+          </p>
+        </Reveal>
 
-                  {/* Placeholder */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center">
-                      <DoodleCamera
-                        className={`mx-auto ${style.text} opacity-40`}
-                        size={36}
-                      />
-                      <p
-                        className={`font-mono text-xs mt-2 uppercase tracking-wide ${style.text} opacity-40`}
-                      >
-                        {item.title}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              </Reveal>
-            );
-          })}
+        {/* ── CONTACT SHEET ────────────────────────────────── */}
+        <div className="mt-12 max-w-4xl mx-auto space-y-8">
+          <Reveal>
+            <FilmStrip
+              items={galleryItems}
+              dir="left"
+              rotate="-rotate-[0.5deg]"
+              animate={animate}
+            />
+          </Reveal>
+          <Reveal>
+            <FilmStrip
+              items={[...galleryItems].reverse()}
+              dir="right"
+              rotate="rotate-[0.5deg]"
+              animate={animate}
+            />
+          </Reveal>
         </div>
       </div>
     </section>

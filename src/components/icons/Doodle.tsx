@@ -14,11 +14,21 @@ const base = {
 export function DoodleLeaf({ className, size = 40 }: DoodleProps) {
   return (
     <svg width={size} height={size} className={className} {...base}>
+      {/* leaf body — plump, bold "sticker" style */}
       <path
-        d="M23 5C15 8 8 17 9 27C10 35 17 41 25 40C34 39 41 30 39 20C37 11 29 5 23 5Z"
+        d="M24 5C15 9 8 18 9 27C10 36 17 42 24 43C31 42 38 36 39 27C40 18 33 9 24 5Z"
         stroke="currentColor"
+        strokeWidth="3.2"
       />
-      <path d="M24 39C22 30 20 18 15 9" stroke="currentColor" />
+      {/* stem */}
+      <path d="M24 43L24 47" stroke="currentColor" strokeWidth="2.8" />
+      {/* midrib */}
+      <path d="M24 9C23 20 23 32 24 41" stroke="currentColor" strokeWidth="2.4" />
+      {/* side veins — short & bold */}
+      <path d="M24 24C20 24 16 25 13 28" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M24 17C21 17 18 18 15 21" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M24 24C28 24 32 25 35 28" stroke="currentColor" strokeWidth="1.9" />
+      <path d="M24 17C27 17 30 18 33 21" stroke="currentColor" strokeWidth="1.9" />
     </svg>
   );
 }
