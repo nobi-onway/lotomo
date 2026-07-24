@@ -293,14 +293,14 @@ export default function Hero() {
               Xem thực đơn <span aria-hidden>→</span>
             </a>
             <a
-              href="#about"
+              href="#gallery"
               className="inline-flex items-center gap-1.5 py-2.5 font-mono uppercase text-xs tracking-widest text-ink border-b-2 border-ink hover:text-matcha hover:border-matcha transition-colors duration-200"
             >
-              Câu chuyện
+              Không gian
             </a>
           </div>
           <p className="font-mono text-[10px] uppercase tracking-widest text-ink/40">
-            Xem tiếp trang 04 → <span className="text-ink/25">·</span> Trang 01
+            Xem tiếp trang 08 → <span className="text-ink/25">·</span> Trang 01
           </p>
         </motion.div>
       </motion.div>

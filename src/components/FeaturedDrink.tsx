@@ -1,43 +1,29 @@
 "use client";
 
 import { Reveal } from "./Motion";
-import { motion, useReducedMotion } from "framer-motion";
-import { DoodleCup } from "./icons/Doodle";
+import { motion } from "framer-motion";
+import { DoodleStar, DoodleCamera } from "./icons/Doodle";
 
 const leftCallouts = [
-  { label: "Matcha Uji", detail: "Nguyên chất, Kyoto" },
-  { label: "Trân châu", detail: "Đường đen nấu mới" },
+  { label: "Matcha Uji", detail: "Nguyên chất, Kyoto", reach: "w-6", shift: "" },
+  { label: "Trân châu", detail: "Đường đen nấu mới", reach: "w-16", shift: "md:mt-4" },
+  { label: "Độ ngọt", detail: "Tuỳ chỉnh 30–100%", reach: "w-9", shift: "md:mt-6" },
 ];
 const rightCallouts = [
-  { label: "Sữa tươi", detail: "Nguyên kem, không bột kem" },
-  { label: "Phục vụ", detail: "Nóng · đá · mang đi" },
+  { label: "Sữa tươi", detail: "Nguyên kem, không bột kem", reach: "w-12", shift: "" },
+  { label: "Phục vụ", detail: "Nóng · đá · mang đi", reach: "w-5", shift: "md:mt-8" },
+  { label: "Topping", detail: "Kem cheese · pudding", reach: "w-16", shift: "md:mt-3" },
 ];
 
-const marquee = [
-  "Trân châu đường đen",
-  "Matcha Uji nguyên chất",
-  "Nấu mới mỗi ngày",
-  "Chỉ 59k",
-];
-
-/* hanging price tag */
-function PriceTag() {
-  return (
-    <div className="absolute -top-7 -right-4 z-20 flex flex-col items-center -rotate-6">
-      <div className="w-px h-5 bg-ink/60" />
-      <div className="relative bg-orange-accent border-2 border-ink rounded-[3px] px-4 pt-3 pb-2">
-        <span className="absolute top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-paper border-[1.5px] border-ink" />
-        <span className="font-baloo font-extrabold text-lg text-ink leading-none">
-          59k
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function Connector({ side }: { side: "left" | "right" }) {
+function Connector({
+  side,
+  len = "w-8",
+}: {
+  side: "left" | "right";
+  len?: string;
+}) {
   const dot = <span className="w-1.5 h-1.5 rounded-full bg-matcha" />;
-  const line = <span className="w-8 h-px bg-ink/25" />;
+  const line = <span className={`${len} h-px bg-ink/25`} />;
   return (
     <span className="hidden md:flex items-center gap-1.5">
       {side === "left" ? (
@@ -56,12 +42,10 @@ function Connector({ side }: { side: "left" | "right" }) {
 }
 
 export default function FeaturedDrink() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="featured-drink"
-      className="pt-20 md:pt-28 bg-paper overflow-hidden relative"
+      className="pt-20 md:pt-28 pb-20 md:pb-28 bg-paper overflow-hidden relative"
     >
       {/* Halftone dot texture */}
       <div
@@ -85,8 +69,46 @@ export default function FeaturedDrink() {
 
         {/* centered head */}
         <Reveal className="mt-10 md:mt-12 text-center">
-          <div className="inline-block bg-orange-accent text-ink font-mono uppercase text-[10px] tracking-widest px-3 py-1 mb-4 -rotate-2 sticker-shadow-sm">
-            Đồ uống signature
+          <div className="flex justify-center mb-4">
+            <div className="relative inline-block">
+              {/* the coupon */}
+              <span
+                className="relative inline-block -rotate-2"
+                style={{ filter: "drop-shadow(3px 3px 0 var(--ink))" }}
+              >
+                <span
+                  className="block bg-orange-accent px-6 py-2"
+                  style={{
+                    WebkitMaskImage:
+                      "radial-gradient(circle 7px at 0 50%, transparent 7px, #000 7.5px), radial-gradient(circle 7px at 100% 50%, transparent 7px, #000 7.5px)",
+                    WebkitMaskComposite: "source-in",
+                    maskImage:
+                      "radial-gradient(circle 7px at 0 50%, transparent 7px, #000 7.5px), radial-gradient(circle 7px at 100% 50%, transparent 7px, #000 7.5px)",
+                    maskComposite: "intersect",
+                  }}
+                >
+                  <span className="flex items-center gap-2 font-mono uppercase text-[10px] tracking-widest text-ink">
+                    <span aria-hidden className="text-ink/60">
+                      ★
+                    </span>
+                    Đồ uống signature
+                    <span aria-hidden className="text-ink/60">
+                      ★
+                    </span>
+                  </span>
+                </span>
+              </span>
+
+              {/* A — sparkles scattered around */}
+              <DoodleStar className="pointer-events-none absolute -left-5 -top-4 text-matcha -rotate-12" size={18} />
+              <span className="pointer-events-none absolute -right-3 -top-3 font-mono text-sm text-orange-accent">
+                ✦
+              </span>
+              <DoodleStar className="pointer-events-none absolute -right-5 -bottom-4 text-ink/70 rotate-12" size={13} />
+              <span className="pointer-events-none absolute left-2 -bottom-4 font-mono text-[11px] text-matcha">
+                ✦
+              </span>
+            </div>
           </div>
           <h2 className="font-baloo font-extrabold text-5xl md:text-7xl text-ink leading-[0.9]">
             Trà sữa Matcha
@@ -103,7 +125,7 @@ export default function FeaturedDrink() {
             {leftCallouts.map((c) => (
               <div
                 key={c.label}
-                className="flex items-center gap-3 justify-center md:justify-end text-center md:text-right"
+                className={`flex items-center gap-3 justify-center md:justify-end text-center md:text-right ${c.shift}`}
               >
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wide text-orange-accent">
@@ -111,47 +133,67 @@ export default function FeaturedDrink() {
                   </p>
                   <p className="text-[13px] text-ink/65 mt-0.5">{c.detail}</p>
                 </div>
-                <Connector side="left" />
+                <Connector side="left" len={c.reach} />
               </div>
             ))}
           </div>
 
-          {/* center — the drink */}
+          {/* center — the product photo placeholder */}
           <div className="order-1 md:order-2 flex justify-center">
             <motion.div
-              className="relative bg-white p-3 shadow-[8px_8px_0_var(--matcha)] w-64 md:w-72"
-              initial={{ rotate: 3, opacity: 0 }}
-              whileInView={{ rotate: -2, opacity: 1 }}
+              className="relative w-56 md:w-64"
+              initial={{ opacity: 0, scale: 0.92, y: 14 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <div className="relative aspect-[4/5] bg-matcha overflow-hidden flex items-center justify-center">
+              {/* washi tape pinning the photo to the page */}
+              <span className="absolute -top-3 left-1/2 z-20 h-6 w-24 -translate-x-1/2 -rotate-3 border-x border-ink/10 bg-paper/70" />
+
+              {/* decorated photo placeholder — drop a real photo in here later */}
+              <div className="relative aspect-[4/5] overflow-hidden border-[3px] border-ink bg-matcha shadow-[6px_6px_0_var(--ink)]">
+                {/* halftone texture */}
                 <div
-                  className="absolute inset-0 opacity-20 mix-blend-multiply"
+                  className="absolute inset-0 opacity-[0.13]"
                   style={{
                     backgroundImage:
-                      "radial-gradient(var(--ink) 1px, transparent 1px)",
-                    backgroundSize: "5px 5px",
+                      "radial-gradient(var(--ink) 1.2px, transparent 1.2px)",
+                    backgroundSize: "8px 8px",
                   }}
                 />
-                <DoodleCup className="relative text-paper/80" size={96} />
+                {/* corner crop marks */}
+                <span className="absolute left-2.5 top-2.5 h-4 w-4 border-l-2 border-t-2 border-paper/80" />
+                <span className="absolute right-2.5 top-2.5 h-4 w-4 border-r-2 border-t-2 border-paper/80" />
+                <span className="absolute bottom-2.5 left-2.5 h-4 w-4 border-b-2 border-l-2 border-paper/80" />
+                <span className="absolute bottom-2.5 right-2.5 h-4 w-4 border-b-2 border-r-2 border-paper/80" />
+                {/* center marker */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                  <DoodleCamera size={44} className="text-paper/85" />
+                  <div className="text-center">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/80">
+                      Ảnh sản phẩm
+                    </p>
+                    <p className="mt-1 font-mono text-[9px] tracking-[0.25em] text-paper/45">
+                      4 : 5
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p className="font-itim italic text-center text-ink/55 text-sm mt-4 mb-2">
+
+              <p className="mt-3 text-center font-itim italic text-sm text-ink/55">
                 Trà sữa matcha · signature
               </p>
-
-              <PriceTag />
             </motion.div>
           </div>
 
           {/* right callouts */}
-          <div className="flex flex-col gap-8 order-3">
+          <div className="flex flex-col gap-8 order-3 md:mt-16">
             {rightCallouts.map((c) => (
               <div
                 key={c.label}
-                className="flex items-center gap-3 justify-center md:justify-start text-center md:text-left"
+                className={`flex items-center gap-3 justify-center md:justify-start text-center md:text-left ${c.shift}`}
               >
-                <Connector side="right" />
+                <Connector side="right" len={c.reach} />
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wide text-orange-accent">
                     {c.label}
@@ -163,42 +205,19 @@ export default function FeaturedDrink() {
           </div>
         </div>
 
-        {/* CTA */}
-        <Reveal className="mt-12 text-center">
+        {/* CTA — animates on mount (not scroll-gated) so it never gets stuck hidden */}
+        <motion.div
+          className="mt-12 text-center"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+        >
           <a
             href="#menu"
             className="inline-flex items-center gap-2 px-8 py-3 bg-ink text-paper font-mono uppercase text-sm tracking-widest hover:bg-matcha transition-colors duration-200"
           >
             Đặt ngay <span aria-hidden>→</span>
           </a>
-        </Reveal>
-      </div>
-
-      {/* marquee band — full-bleed street ticker */}
-      <div className="relative z-10 mt-16 md:mt-20 bg-orange-accent border-y-2 border-ink overflow-hidden">
-        <motion.div
-          className="flex w-max"
-          animate={reduceMotion ? undefined : { x: ["0%", "-50%"] }}
-          transition={
-            reduceMotion
-              ? undefined
-              : { duration: 22, repeat: Infinity, ease: "linear" }
-          }
-        >
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 py-2.5">
-              {marquee.map((phrase, i) => (
-                <span key={i} className="flex items-center">
-                  <span className="px-6 font-mono text-sm uppercase tracking-widest text-ink whitespace-nowrap">
-                    {phrase}
-                  </span>
-                  <span className="text-ink/70" aria-hidden>
-                    ★
-                  </span>
-                </span>
-              ))}
-            </div>
-          ))}
         </motion.div>
       </div>
     </section>

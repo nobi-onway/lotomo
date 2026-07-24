@@ -25,7 +25,18 @@
       "Bash(git checkout *)",
       "Bash(npm uninstall *)",
       "Bash(npx eslint *)",
-      "Skill(claude-in-chrome)"
+      "Skill(claude-in-chrome)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(qlmanage -t -s 460 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/drink.svg)",
+      "Bash(qlmanage -t -s 600 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/drink2.svg)",
+      "Bash(qlmanage -t -s 600 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/drink3.svg)",
+      "Bash(qlmanage -t -s 600 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/drink4.svg)",
+      "Bash(qlmanage -t -s 640 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/ph.svg)",
+      "Bash(python3 -c \"import sys,re; h=sys.stdin.read\\(\\); i=h.find\\('Đặt ngay'\\); print\\(h[i-400:i+80]\\)\")",
+      "Bash(python3 -c \"import sys; h=sys.stdin.read\\(\\); i=h.find\\('Đặt ngay'\\); print\\(h[i-140:i+40]\\)\")",
+      "Bash(qlmanage -t -s 480 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/tag.svg)",
+      "Bash(qlmanage -t -s 420 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/tag2.svg)",
+      "Bash(echo \"exit $?\")"
     ]
   }
 }

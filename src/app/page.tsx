@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import FeaturedDrink from "@/components/FeaturedDrink";
-// import About from "@/components/About"; // tạm ẩn phần Câu chuyện
 import Menu from "@/components/Menu";
 import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
@@ -15,7 +14,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        {/* <About /> tạm ẩn phần Câu chuyện */}
         <TornEdge />
         <FeaturedDrink />
         <Menu />

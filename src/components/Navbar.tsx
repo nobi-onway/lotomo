@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { href: "#home", label: "Trang Chủ" },
-  { href: "#about", label: "Câu Chuyện" },
   { href: "#menu", label: "Thực Đơn" },
   { href: "#gallery", label: "Không Gian" },
   { href: "#contact", label: "Liên Hệ" },
