@@ -36,7 +36,13 @@
       "Bash(python3 -c \"import sys; h=sys.stdin.read\\(\\); i=h.find\\('Đặt ngay'\\); print\\(h[i-140:i+40]\\)\")",
       "Bash(qlmanage -t -s 480 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/tag.svg)",
       "Bash(qlmanage -t -s 420 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/tag2.svg)",
-      "Bash(echo \"exit $?\")"
+      "Bash(echo \"exit $?\")",
+      "Bash(qlmanage -t -s 720 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/whisk_prev.svg)",
+      "Bash(python3 - /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad)",
+      "Bash(qlmanage -t -s 400 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/whisk_cursor_check.svg)",
+      "Read(//tmp/**)",
+      "Bash(echo \"page: $\\(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/\\)\")",
+      "Bash(python3 -)"
     ]
   }
 }
