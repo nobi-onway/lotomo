@@ -263,7 +263,7 @@ export default function FeaturedDrink() {
             href={orderLink.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full justify-center sm:w-auto items-center gap-2 px-8 py-3 bg-ink text-paper font-mono uppercase text-sm tracking-widest hover:bg-matcha transition-colors duration-200"
+            className="inline-flex w-full justify-center md:w-auto items-center gap-2 px-8 py-3 bg-ink text-paper font-mono uppercase text-sm tracking-widest hover:bg-matcha transition-colors duration-200"
           >
             {orderLink.label} <span aria-hidden>→</span>
           </a>

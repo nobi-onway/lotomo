@@ -71,16 +71,6 @@ html {
   }
 }
 
-.ticker-track {
-  animation: ticker 26s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none;
-  }
-}
-
 /* Hard offset "sticker" shadow, replaces soft blurred card shadows */
 .sticker-shadow {
   box-shadow: 4px 4px 0 var(--ink);

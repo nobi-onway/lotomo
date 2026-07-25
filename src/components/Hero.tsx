@@ -46,7 +46,7 @@ function SwipeHint() {
   return (
     <span
       aria-hidden={swiped || undefined}
-      className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ink/40 transition-opacity duration-500 sm:hidden ${
+      className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ink/40 transition-opacity duration-500 md:hidden ${
         swiped ? "opacity-0" : "opacity-100"
       }`}
     >
@@ -201,9 +201,9 @@ export default function Hero() {
         <div className="h-[3px] bg-ink mt-[3px]" />
 
         {/* ── CHÂM NGÔN ─────────────────────────────────────
-            mobile: dải tin chạy ngang · sm+: ba cột cố định */}
+            mobile: dải tin chạy ngang · md+: ba cột cố định */}
         <motion.div
-          className="relative overflow-hidden border-b border-ink/20 py-2.5 sm:hidden"
+          className="relative overflow-hidden border-b border-ink/20 py-2.5 md:hidden"
           variants={itemVariants}
           style={{
             maskImage:
@@ -212,7 +212,14 @@ export default function Hero() {
               "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
           }}
         >
-          <div className="ticker-track flex w-max items-center">
+          <div
+            className="flex w-max items-center"
+            style={
+              reduceMotion
+                ? undefined
+                : { animation: "ticker 26s linear infinite" }
+            }
+          >
             {/* nhân đôi danh sách để vòng lặp không bị hụt */}
             {[0, 1].map((pass) =>
               quotes.map((q, i) => (
@@ -235,7 +242,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          className="hidden sm:grid sm:grid-cols-3 border-b border-ink/20"
+          className="hidden md:grid md:grid-cols-3 border-b border-ink/20"
           variants={itemVariants}
         >
           {quotes.map((q, i) => (
@@ -354,24 +361,24 @@ export default function Hero() {
 
         {/* ── FOLIO / FOOTER ───────────────────────────────── */}
         <motion.div
-          className="mt-8 pt-4 border-t-2 border-ink flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="mt-8 pt-4 border-t-2 border-ink flex flex-col md:flex-row items-center justify-between gap-4"
           variants={itemVariants}
         >
-          <div className="flex w-full items-center gap-4 sm:w-auto sm:gap-5">
+          <div className="flex w-full items-center gap-4 md:w-auto md:gap-5">
             <a
               href="#menu"
-              className="inline-flex flex-1 items-center justify-center gap-2 bg-ink text-paper px-6 py-2.5 font-mono uppercase text-xs tracking-widest hover:bg-matcha transition-colors duration-200 sm:flex-none"
+              className="inline-flex flex-1 items-center justify-center gap-2 bg-ink text-paper px-6 py-2.5 font-mono uppercase text-xs tracking-widest hover:bg-matcha transition-colors duration-200 md:flex-none"
             >
               Xem thực đơn <span aria-hidden>→</span>
             </a>
             <a
               href="#gallery"
-              className="hidden shrink-0 items-center gap-1.5 py-2.5 font-mono uppercase text-xs tracking-widest text-ink border-b-2 border-ink hover:text-matcha hover:border-matcha transition-colors duration-200 sm:inline-flex"
+              className="hidden shrink-0 items-center gap-1.5 py-2.5 font-mono uppercase text-xs tracking-widest text-ink border-b-2 border-ink hover:text-matcha hover:border-matcha transition-colors duration-200 md:inline-flex"
             >
               Không gian
             </a>
           </div>
-          <div className="flex w-full items-center justify-between gap-3 sm:w-auto">
+          <div className="flex w-full items-center justify-between gap-3 md:w-auto">
             <SwipeHint />
             <p className="font-mono text-[10px] uppercase tracking-widest text-ink/40">
               Trang 01
