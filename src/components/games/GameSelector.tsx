@@ -79,10 +79,14 @@ function useOnDarkBackground() {
       }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    /* capture: trên mobile nội dung cuộn trong Panel chứ không phải window */
+    document.addEventListener("scroll", onScroll, {
+      passive: true,
+      capture: true,
+    });
     window.addEventListener("resize", check);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, { capture: true });
       window.removeEventListener("resize", check);
     };
   }, []);
@@ -101,7 +105,8 @@ export default function GameSelector() {
   return (
     <>
       {/* Floating game button */}
-      <div className="fixed bottom-6 right-6 z-50 flex items-center">
+      {/* mobile: nâng lên khỏi thanh tab dưới */}
+      <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-5 md:bottom-6 md:right-6 z-50 flex items-center">
         {/* Expanding label */}
         <AnimatePresence>
           {hovered && (

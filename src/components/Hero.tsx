@@ -27,6 +27,45 @@ const fmtDate = (d: Date) =>
 const fmtTime = (d: Date) =>
   `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
+/* Gợi ý vuốt sang trang — chỉ ở mobile, tự tắt sau lần vuốt ngang đầu tiên */
+function SwipeHint() {
+  const [swiped, setSwiped] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const reader = document.querySelector<HTMLElement>(".reader");
+    if (!reader) return;
+
+    const onScroll = () => {
+      if (reader.scrollLeft > 8) setSwiped(true);
+    };
+    reader.addEventListener("scroll", onScroll, { passive: true });
+    return () => reader.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <span
+      aria-hidden={swiped || undefined}
+      className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ink/40 transition-opacity duration-500 sm:hidden ${
+        swiped ? "opacity-0" : "opacity-100"
+      }`}
+    >
+      Vuốt sang
+      <motion.span
+        aria-hidden
+        animate={reduceMotion ? undefined : { x: [0, 4, 0] }}
+        transition={
+          reduceMotion
+            ? undefined
+            : { duration: 1.6, repeat: Infinity, ease: "easeInOut" }
+        }
+      >
+        →
+      </motion.span>
+    </span>
+  );
+}
+
 export default function Hero() {
   const reduceMotion = useReducedMotion();
   const [now, setNow] = useState<Date>(() => new Date());
@@ -39,7 +78,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-paper pt-24 pb-16 md:pt-28"
+      className="relative min-h-full md:min-h-screen flex items-center overflow-hidden bg-paper pt-8 pb-10 md:pt-28 md:pb-16"
     >
       {/* Halftone dot texture — reads through the page like printed stock */}
       <div
@@ -161,17 +200,50 @@ export default function Hero() {
         {/* double rule */}
         <div className="h-[3px] bg-ink mt-[3px]" />
 
-        {/* ── CHÂM NGÔN ribbon ─────────────────────────────── */}
+        {/* ── CHÂM NGÔN ─────────────────────────────────────
+            mobile: dải tin chạy ngang · sm+: ba cột cố định */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-3 border-b border-ink/20"
+          className="relative overflow-hidden border-b border-ink/20 py-2.5 sm:hidden"
+          variants={itemVariants}
+          style={{
+            maskImage:
+              "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
+            WebkitMaskImage:
+              "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
+          }}
+        >
+          <div className="ticker-track flex w-max items-center">
+            {/* nhân đôi danh sách để vòng lặp không bị hụt */}
+            {[0, 1].map((pass) =>
+              quotes.map((q, i) => (
+                <span
+                  key={`${pass}-${i}`}
+                  aria-hidden={pass === 1 || undefined}
+                  className="flex shrink-0 items-center gap-2 px-4"
+                >
+                  <DoodleLeaf className="text-matcha shrink-0" size={14} />
+                  <span className="font-itim italic text-[15px] leading-none text-ink/70 whitespace-nowrap">
+                    “{q}”
+                  </span>
+                  <span aria-hidden className="ml-2 text-[10px] text-ink/25">
+                    ◆
+                  </span>
+                </span>
+              )),
+            )}
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="hidden sm:grid sm:grid-cols-3 border-b border-ink/20"
           variants={itemVariants}
         >
           {quotes.map((q, i) => (
             <div
               key={i}
-              className={`py-2.5 px-2 sm:px-4 flex items-center justify-center gap-2 text-center ${
-                i > 0 ? "sm:border-l sm:border-ink/15" : ""
-              } ${i > 0 ? "border-t border-ink/10 sm:border-t-0" : ""}`}
+              className={`py-2.5 px-4 flex items-center justify-center gap-2 text-center ${
+                i > 0 ? "border-l border-ink/15" : ""
+              }`}
             >
               <span aria-hidden className="shrink-0">
                 <DoodleLeaf className="text-matcha" size={16} />
@@ -285,29 +357,32 @@ export default function Hero() {
           className="mt-8 pt-4 border-t-2 border-ink flex flex-col sm:flex-row items-center justify-between gap-4"
           variants={itemVariants}
         >
-          <div className="flex items-center gap-5">
+          <div className="flex w-full items-center gap-4 sm:w-auto sm:gap-5">
             <a
               href="#menu"
-              className="inline-flex items-center gap-2 bg-ink text-paper px-6 py-2.5 font-mono uppercase text-xs tracking-widest hover:bg-matcha transition-colors duration-200"
+              className="inline-flex flex-1 items-center justify-center gap-2 bg-ink text-paper px-6 py-2.5 font-mono uppercase text-xs tracking-widest hover:bg-matcha transition-colors duration-200 sm:flex-none"
             >
               Xem thực đơn <span aria-hidden>→</span>
             </a>
             <a
               href="#gallery"
-              className="inline-flex items-center gap-1.5 py-2.5 font-mono uppercase text-xs tracking-widest text-ink border-b-2 border-ink hover:text-matcha hover:border-matcha transition-colors duration-200"
+              className="hidden shrink-0 items-center gap-1.5 py-2.5 font-mono uppercase text-xs tracking-widest text-ink border-b-2 border-ink hover:text-matcha hover:border-matcha transition-colors duration-200 sm:inline-flex"
             >
               Không gian
             </a>
           </div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-ink/40">
-            Trang 01
-          </p>
+          <div className="flex w-full items-center justify-between gap-3 sm:w-auto">
+            <SwipeHint />
+            <p className="font-mono text-[10px] uppercase tracking-widest text-ink/40">
+              Trang 01
+            </p>
+          </div>
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator — chỉ dành cho desktop; mobile điều hướng bằng vuốt + thanh tab */}
       <motion.div
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}

@@ -1,31 +1,34 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { sections } from "@/data/nav";
 
-const navLinks = [
-  { href: "#home", label: "Trang Chủ" },
-  { href: "#menu", label: "Thực Đơn" },
-  { href: "#gallery", label: "Không Gian" },
-  { href: "#contact", label: "Liên Hệ" },
-];
-
+/* Chỉ dùng từ md trở lên — mobile điều hướng bằng thanh tab dưới (BottomTabs) */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    let raf = 0;
+    const handleScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        setScrolled(window.scrollY > 50);
+      });
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
     <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-paper border-b-2 border-ink py-3"
-          : "bg-transparent py-6"
+      aria-label="Mục lục"
+      className={`fixed top-0 left-0 right-0 z-50 hidden transition-all duration-300 md:block ${
+        scrolled ? "bg-paper border-b-2 border-ink py-3" : "bg-transparent py-6"
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -40,78 +43,24 @@ export default function Navbar() {
           Lơ Tơ Mơ
         </motion.a>
 
-        <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link, i) => (
+        <ul className="flex items-center gap-8">
+          {sections.map((s, i) => (
             <motion.li
-              key={link.href}
+              key={s.id}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.08 }}
             >
               <a
-                href={link.href}
+                href={s.href}
                 className="font-mono uppercase text-sm tracking-wider text-ink transition-colors duration-300 hover:text-orange-accent"
               >
-                {link.label}
+                {s.label}
               </a>
             </motion.li>
           ))}
         </ul>
-
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden flex flex-col gap-1.5"
-          aria-label="Mở menu"
-        >
-          <span
-            className={`block w-6 h-0.5 bg-ink transition-all duration-300 ${
-              menuOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          />
-          <span
-            className={`block w-6 h-0.5 bg-ink transition-all duration-300 ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block w-6 h-0.5 bg-ink transition-all duration-300 ${
-              menuOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          />
-        </button>
       </div>
-
-      {/* Mobile menu with AnimatePresence */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="md:hidden bg-paper border-b-2 border-ink overflow-hidden"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-          >
-            <ul className="px-6 py-4 space-y-4">
-              {navLinks.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                >
-                  <a
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="block font-mono uppercase text-sm tracking-wider text-ink hover:text-orange-accent transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </motion.nav>
   );
 }

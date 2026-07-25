@@ -48,7 +48,9 @@
       "Bash(echo \"orig exit $?\")",
       "Bash(timeout 30 qlmanage -t -s 320 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/flip.svg)",
       "Bash(echo \"flip exit $?\")",
-      "Bash(qlmanage -t -s 320 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/orig.svg /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/flip.svg)"
+      "Bash(qlmanage -t -s 320 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/orig.svg /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/flip.svg)",
+      "Bash(npx next *)",
+      "Bash(kill 1272)"
     ]
   }
 }

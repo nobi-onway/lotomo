@@ -3,17 +3,60 @@
 import { Reveal } from "./Motion";
 import { motion } from "framer-motion";
 import { DoodleStar, DoodleCamera } from "./icons/Doodle";
+import { orderLink } from "@/data/order";
 
-const leftCallouts = [
-  { label: "Matcha Uji", detail: "Nguyên chất, Kyoto", reach: "w-6", shift: "" },
-  { label: "Trân châu", detail: "Đường đen nấu mới", reach: "w-16", shift: "md:mt-4" },
-  { label: "Độ ngọt", detail: "Tuỳ chỉnh 30–100%", reach: "w-9", shift: "md:mt-6" },
-];
-const rightCallouts = [
-  { label: "Sữa tươi", detail: "Nguyên kem, không bột kem", reach: "w-12", shift: "" },
-  { label: "Phục vụ", detail: "Nóng · đá · mang đi", reach: "w-5", shift: "md:mt-8" },
-  { label: "Topping", detail: "Kem cheese · pudding", reach: "w-16", shift: "md:mt-3" },
-];
+/* Chú thích quanh ly. Mobile: bảng thông số 2 cột.
+   Desktop: đặt vào lưới 3 cột hai bên tấm ảnh (`pos`), lệch nhẹ cho có nhịp (`shift`). */
+const callouts = [
+  {
+    label: "Matcha Uji",
+    detail: "Nguyên chất, Kyoto",
+    side: "left",
+    reach: "w-6",
+    pos: "md:col-start-1 md:row-start-1",
+    shift: "",
+  },
+  {
+    label: "Trân châu",
+    detail: "Đường đen nấu mới",
+    side: "left",
+    reach: "w-16",
+    pos: "md:col-start-1 md:row-start-2",
+    shift: "md:mt-4",
+  },
+  {
+    label: "Độ ngọt",
+    detail: "Tuỳ chỉnh 30–100%",
+    side: "left",
+    reach: "w-9",
+    pos: "md:col-start-1 md:row-start-3",
+    shift: "md:mt-6",
+  },
+  {
+    label: "Sữa tươi",
+    detail: "Nguyên kem, không bột kem",
+    side: "right",
+    reach: "w-12",
+    pos: "md:col-start-3 md:row-start-1",
+    shift: "",
+  },
+  {
+    label: "Phục vụ",
+    detail: "Nóng · đá · mang đi",
+    side: "right",
+    reach: "w-5",
+    pos: "md:col-start-3 md:row-start-2",
+    shift: "md:mt-8",
+  },
+  {
+    label: "Topping",
+    detail: "Kem cheese · pudding",
+    side: "right",
+    reach: "w-16",
+    pos: "md:col-start-3 md:row-start-3",
+    shift: "md:mt-3",
+  },
+] as const;
 
 function Connector({
   side,
@@ -45,7 +88,7 @@ export default function FeaturedDrink() {
   return (
     <section
       id="featured-drink"
-      className="pt-20 md:pt-28 pb-20 md:pb-28 bg-paper overflow-hidden relative"
+      className="pt-10 md:pt-28 pb-10 md:pb-28 bg-paper overflow-hidden relative"
     >
       {/* Halftone dot texture */}
       <div
@@ -68,7 +111,7 @@ export default function FeaturedDrink() {
         </Reveal>
 
         {/* centered head */}
-        <Reveal className="mt-10 md:mt-12 text-center">
+        <Reveal className="mt-7 md:mt-12 text-center">
           <div className="flex justify-center mb-4">
             <div className="relative inline-block">
               {/* the coupon */}
@@ -110,38 +153,20 @@ export default function FeaturedDrink() {
               </span>
             </div>
           </div>
-          <h2 className="font-baloo font-extrabold text-5xl md:text-7xl text-ink leading-[0.9]">
+          <h2 className="font-baloo font-extrabold text-[2.6rem] sm:text-5xl md:text-7xl text-ink leading-[0.9]">
             Trà sữa Matcha
           </h2>
-          <p className="font-itim italic text-3xl md:text-4xl text-matcha mt-1">
+          <p className="font-itim italic text-2xl sm:text-3xl md:text-4xl text-matcha mt-1">
             trân châu đường đen
           </p>
         </Reveal>
 
         {/* labelled product diagram — the drink at the center */}
-        <div className="mt-10 md:mt-12 grid md:grid-cols-[1fr_auto_1fr] gap-8 md:gap-6 items-center">
-          {/* left callouts */}
-          <div className="flex flex-col gap-8 order-2 md:order-1">
-            {leftCallouts.map((c) => (
-              <div
-                key={c.label}
-                className={`flex items-center gap-3 justify-center md:justify-end text-center md:text-right ${c.shift}`}
-              >
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wide text-orange-accent">
-                    {c.label}
-                  </p>
-                  <p className="text-[13px] text-ink/65 mt-0.5">{c.detail}</p>
-                </div>
-                <Connector side="left" len={c.reach} />
-              </div>
-            ))}
-          </div>
-
+        <div className="mt-6 md:mt-12 grid grid-cols-2 gap-2.5 items-stretch md:grid-cols-[1fr_auto_1fr] md:grid-rows-3 md:gap-x-6 md:gap-y-8 md:items-center">
           {/* center — the product photo placeholder */}
-          <div className="order-1 md:order-2 flex justify-center">
+          <div className="col-span-2 mb-3 flex justify-center md:col-span-1 md:col-start-2 md:row-start-1 md:row-span-3 md:mb-0">
             <motion.div
-              className="relative w-56 md:w-64"
+              className="relative w-48 sm:w-56 md:w-64"
               initial={{ opacity: 0, scale: 0.92, y: 14 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
@@ -149,6 +174,11 @@ export default function FeaturedDrink() {
             >
               {/* washi tape pinning the photo to the page */}
               <span className="absolute -top-3 left-1/2 z-20 h-6 w-24 -translate-x-1/2 -rotate-3 border-x border-ink/10 bg-paper/70" />
+
+              {/* price sticker — cùng mức giá với ly signature ở trang nhất */}
+              <div className="sticker-shadow-sm absolute -right-3 -top-4 z-30 rotate-6 border-2 border-ink bg-paper px-2.5 py-1">
+                <span className="font-mono text-sm text-ink">59k</span>
+              </div>
 
               {/* decorated photo placeholder — drop a real photo in here later */}
               <div className="relative aspect-[4/5] overflow-hidden border-[3px] border-ink bg-matcha shadow-[6px_6px_0_var(--ink)]">
@@ -186,37 +216,56 @@ export default function FeaturedDrink() {
             </motion.div>
           </div>
 
-          {/* right callouts */}
-          <div className="flex flex-col gap-8 order-3 md:mt-16">
-            {rightCallouts.map((c) => (
+          {callouts.map((c) => {
+            const text = (
+              <div>
+                <p className="font-mono text-[10px] md:text-[11px] uppercase tracking-wide text-orange-accent">
+                  {c.label}
+                </p>
+                <p className="text-[12px] md:text-[13px] leading-snug text-ink/65 mt-0.5">
+                  {c.detail}
+                </p>
+              </div>
+            );
+            return (
               <div
                 key={c.label}
-                className={`flex items-center gap-3 justify-center md:justify-start text-center md:text-left ${c.shift}`}
+                className={`border border-ink/15 px-3 py-2.5 text-center md:border-0 md:p-0 md:flex md:items-center md:gap-3 ${
+                  c.side === "left"
+                    ? "md:justify-end md:text-right"
+                    : "md:justify-start md:text-left"
+                } ${c.pos} ${c.shift}`}
               >
-                <Connector side="right" len={c.reach} />
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wide text-orange-accent">
-                    {c.label}
-                  </p>
-                  <p className="text-[13px] text-ink/65 mt-0.5">{c.detail}</p>
-                </div>
+                {c.side === "left" ? (
+                  <>
+                    {text}
+                    <Connector side="left" len={c.reach} />
+                  </>
+                ) : (
+                  <>
+                    <Connector side="right" len={c.reach} />
+                    {text}
+                  </>
+                )}
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
         {/* CTA — animates on mount (not scroll-gated) so it never gets stuck hidden */}
         <motion.div
-          className="mt-12 text-center"
+          className="mt-8 md:mt-12 text-center"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
         >
           <a
-            href="#menu"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-ink text-paper font-mono uppercase text-sm tracking-widest hover:bg-matcha transition-colors duration-200"
+            href={orderLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full justify-center sm:w-auto items-center gap-2 px-8 py-3 bg-ink text-paper font-mono uppercase text-sm tracking-widest hover:bg-matcha transition-colors duration-200"
           >
-            Đặt ngay <span aria-hidden>→</span>
+            {orderLink.label} <span aria-hidden>→</span>
           </a>
         </motion.div>
       </div>

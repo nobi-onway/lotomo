@@ -104,7 +104,7 @@ function CategoryBlock({ category }: { category: MenuCategory }) {
 
 export default function Menu() {
   return (
-    <section id="menu" className="py-24 md:py-32 bg-paper overflow-hidden">
+    <section id="menu" className="py-10 md:py-32 bg-paper overflow-hidden">
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6">
         {/* framed "printed piece" with corner crop marks */}
         <div className="relative border border-ink/15 px-6 py-12 md:px-14 md:py-16">

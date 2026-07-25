@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Reveal, fadeLeft, fadeRight } from "./Motion";
 import { contactInfo } from "@/data/contact";
 import { isOpen } from "@/data/hero";
+import { GRAB_URL } from "@/data/order";
 
 const socials = [
   {
@@ -36,7 +37,7 @@ const socials = [
   },
   {
     name: "GrabFood",
-    href: "https://applink.grab.com/open?screenType=GRABFOOD&merchantIDs=5-C74ZCVDGJ6D2GJ&sourceID=SMART_LINK&smartLinkID=c76ad273-487e-4482-88b2-11f00e7c9359",
+    href: GRAB_URL,
     icon: (
       <span className="font-itim text-[15px] font-bold leading-none -rotate-3">
         grab
@@ -56,7 +57,7 @@ export default function Contact() {
   const open = isOpen(now);
 
   return (
-    <section id="contact" className="py-20 md:py-28 bg-paper overflow-hidden">
+    <section id="contact" className="py-10 md:py-28 bg-paper overflow-hidden">
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6">
         {/* ── FOLIO HEADER ─────────────────────────────────── */}
         <Reveal>

@@ -40,7 +40,8 @@
 }
 
 body {
-  background: var(--background);
+  /* nền giấy — tránh lộ dải sáng khi cuộn quá đà hoặc ở mép trang */
+  background: var(--paper);
   color: var(--foreground);
   font-family: var(--font-itim), cursive;
 }
@@ -60,6 +61,26 @@ html {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Dải châm ngôn chạy ngang (mobile) — track nhân đôi nên chạy hết 50% là khớp vòng */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
 /* Hard offset "sticker" shadow, replaces soft blurred card shadows */
 .sticker-shadow {
   box-shadow: 4px 4px 0 var(--ink);
@@ -67,6 +88,24 @@ html {
 
 .sticker-shadow-sm {
   box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Chế độ đọc trên mobile: các trang trượt ngang, không cuộn trang nền */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow: hidden;
+    height: 100%;
+  }
+}
+
+/* Thanh trượt ngang của reader để ẩn — điều hướng bằng vuốt & thanh tab */
+.reader {
+  scrollbar-width: none;
+}
+
+.reader::-webkit-scrollbar {
+  display: none;
 }
 
 ::-webkit-scrollbar {

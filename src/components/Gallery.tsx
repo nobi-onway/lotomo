@@ -136,7 +136,7 @@ export default function Gallery() {
   const animate = !reduceMotion;
 
   return (
-    <section id="gallery" className="py-20 md:py-28 bg-paper overflow-hidden">
+    <section id="gallery" className="py-10 md:py-28 bg-paper overflow-hidden">
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6">
         {/* ── FOLIO HEADER ─────────────────────────────────── */}
         <Reveal>
