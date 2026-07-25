@@ -61,9 +61,9 @@ export default function Contact() {
         {/* ── FOLIO HEADER ─────────────────────────────────── */}
         <Reveal>
           <div className="flex items-center justify-between border-b-2 border-ink pb-2 font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-ink/50">
-            <span>Trang 16 · Liên hệ</span>
+            <span>Trang 04 · Liên hệ</span>
             <span className="hidden sm:inline">Lơ Tơ Mơ · Số 00</span>
-            <span>Ghé thăm</span>
+            <span>Rao vặt</span>
           </div>
           <div className="h-[3px] bg-ink mt-[3px]" />
         </Reveal>

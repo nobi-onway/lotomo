@@ -300,7 +300,7 @@ export default function Hero() {
             </a>
           </div>
           <p className="font-mono text-[10px] uppercase tracking-widest text-ink/40">
-            Xem tiếp trang 08 → <span className="text-ink/25">·</span> Trang 01
+            Trang 01
           </p>
         </motion.div>
       </motion.div>

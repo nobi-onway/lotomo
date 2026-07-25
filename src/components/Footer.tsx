@@ -44,9 +44,10 @@ const socials = [
 
 const contents = [
   { n: "01", label: "Trang chủ", href: "#home", page: "Tr.01" },
-  { n: "02", label: "Thực đơn", href: "#menu", page: "Tr.06" },
-  { n: "03", label: "Không gian", href: "#gallery", page: "Tr.12" },
-  { n: "04", label: "Liên hệ", href: "#contact", page: "Tr.16" },
+  /* Thực đơn in rời, không đánh số trang trong ấn phẩm */
+  { n: "02", label: "Thực đơn", href: "#menu", page: "Tờ rời" },
+  { n: "03", label: "Không gian", href: "#gallery", page: "Tr.03" },
+  { n: "04", label: "Liên hệ", href: "#contact", page: "Tr.04" },
 ];
 
 export default function Footer() {

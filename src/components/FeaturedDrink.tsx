@@ -60,7 +60,7 @@ export default function FeaturedDrink() {
         {/* folio header */}
         <Reveal>
           <div className="flex items-center justify-between border-b-2 border-ink pb-2 font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-ink/50">
-            <span>Trang 08 · Sản phẩm</span>
+            <span>Trang 02 · Sản phẩm</span>
             <span className="hidden sm:inline">Lơ Tơ Mơ · Số 00</span>
             <span>Quảng cáo</span>
           </div>

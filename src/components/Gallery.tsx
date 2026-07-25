@@ -141,9 +141,9 @@ export default function Gallery() {
         {/* ── FOLIO HEADER ─────────────────────────────────── */}
         <Reveal>
           <div className="flex items-center justify-between border-b-2 border-ink pb-2 font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-ink/50">
-            <span>Trang 12 · Không gian</span>
+            <span>Trang 03 · Không gian</span>
             <span className="hidden sm:inline">Lơ Tơ Mơ · Số 00</span>
-            <span>Chuyên mục · Ảnh</span>
+            <span>Phóng sự ảnh</span>
           </div>
           <div className="h-[3px] bg-ink mt-[3px]" />
         </Reveal>
