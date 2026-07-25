@@ -42,7 +42,13 @@
       "Bash(qlmanage -t -s 400 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/1a8f990e-bb6c-4405-828a-a933c9e00129/scratchpad/whisk_cursor_check.svg)",
       "Read(//tmp/**)",
       "Bash(echo \"page: $\\(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/\\)\")",
-      "Bash(python3 -)"
+      "Bash(python3 -)",
+      "Bash(export SP=/private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad)",
+      "Bash(timeout 30 qlmanage -t -s 320 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/orig.svg)",
+      "Bash(echo \"orig exit $?\")",
+      "Bash(timeout 30 qlmanage -t -s 320 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/flip.svg)",
+      "Bash(echo \"flip exit $?\")",
+      "Bash(qlmanage -t -s 320 -o /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/orig.svg /private/tmp/claude-502/-Users-nobi-Repository-Web-lotomo/3686e888-f3fe-40c1-a01c-f82dc09a4136/scratchpad/flip.svg)"
     ]
   }
 }
