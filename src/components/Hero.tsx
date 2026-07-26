@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { DoodleCup, DoodleLeaf } from "./icons/Doodle";
 import { facts, isOpen, quotes, WEEKDAYS } from "@/data/hero";
+import { useNow } from "./useNow";
 
 const containerVariants = {
   hidden: {},
@@ -68,12 +69,8 @@ function SwipeHint() {
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
-  const [now, setNow] = useState<Date>(() => new Date());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
+  const now = useNow();
+  const open = now ? isOpen(now) : null;
 
   return (
     <section
@@ -100,9 +97,9 @@ export default function Hero() {
           <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[10rem_1fr_10rem] items-center gap-3 md:gap-6">
             {/* left ear — live date */}
             <div className="hidden sm:block border border-ink/40 px-3 py-1.5 text-center font-mono text-[10px] uppercase leading-tight tracking-widest text-ink/55">
-              <span suppressHydrationWarning>{WEEKDAYS[now.getDay()]}</span>
+              <span>{now ? WEEKDAYS[now.getDay()] : "—"}</span>
               <br />
-              <span suppressHydrationWarning>{fmtDate(now)}</span>
+              <span>{now ? fmtDate(now) : "--.--.----"}</span>
             </div>
 
             <h1 className="relative font-baloo font-extrabold text-center text-[13vw] leading-none text-ink sm:text-6xl md:text-8xl">
@@ -183,18 +180,20 @@ export default function Hero() {
                   : { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
               }
             />
-            <span suppressHydrationWarning>{fmtTime(now)}</span>
+            <span>{now ? fmtTime(now) : "--:--:--"}</span>
           </span>
 
+          {/* trước khi mount: giữ chỗ (invisible) để không nhảy layout */}
           <span
-            suppressHydrationWarning
             className={`inline-block px-2 py-0.5 leading-none ${
-              isOpen(now)
-                ? "bg-matcha text-paper"
-                : "bg-orange-accent text-ink"
+              open === null
+                ? "invisible"
+                : open
+                  ? "bg-matcha text-paper"
+                  : "bg-orange-accent text-ink"
             }`}
           >
-            {isOpen(now) ? "Đang mở cửa" : "Đã đóng cửa"}
+            {open ? "Đang mở cửa" : "Đã đóng cửa"}
           </span>
         </motion.div>
         {/* double rule */}

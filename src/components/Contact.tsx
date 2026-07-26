@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Reveal, fadeLeft, fadeRight } from "./Motion";
 import { contactInfo } from "@/data/contact";
 import { isOpen } from "@/data/hero";
+import { useNow } from "./useNow";
 import { GRAB_URL } from "@/data/order";
 
 const socials = [
@@ -47,14 +47,8 @@ const socials = [
 ];
 
 export default function Contact() {
-  const [now, setNow] = useState<Date>(() => new Date());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  const open = isOpen(now);
+  const now = useNow();
+  const open = now ? isOpen(now) : null;
 
   return (
     <section id="contact" className="py-10 md:py-28 bg-paper overflow-hidden">
@@ -99,9 +93,12 @@ export default function Contact() {
                     <span>{item.value}</span>
                     {item.live && (
                       <span
-                        suppressHydrationWarning
                         className={`inline-block px-2 py-0.5 leading-none font-mono text-[9px] uppercase tracking-wide ${
-                          open ? "bg-matcha text-paper" : "bg-orange-accent text-ink"
+                          open === null
+                            ? "invisible"
+                            : open
+                              ? "bg-matcha text-paper"
+                              : "bg-orange-accent text-ink"
                         }`}
                       >
                         {open ? "Đang mở" : "Đã đóng"}
