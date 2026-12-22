@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Reveal, fadeLeft, fadeRight } from "./Motion";
 import { contactInfo } from "@/data/contact";
-import { isOpen } from "@/data/hero";
+import { isOpen } from "@/data/hours";
 import { useNow } from "./useNow";
 import { GRAB_URL } from "@/data/order";
 
@@ -27,15 +27,6 @@ const socials = [
     ),
   },
   {
-    name: "TikTok",
-    href: "#",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46v-7.15a8.16 8.16 0 005.58 2.17v-3.44a4.85 4.85 0 01-1.99-4.55h1.99z" />
-      </svg>
-    ),
-  },
-  {
     name: "GrabFood",
     href: GRAB_URL,
     icon: (
@@ -53,33 +44,13 @@ export default function Contact() {
   return (
     <section id="contact" className="py-10 md:py-28 bg-paper overflow-hidden">
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6">
-        {/* ── FOLIO HEADER ─────────────────────────────────── */}
-        <Reveal>
-          <div className="flex items-center justify-between border-b-2 border-ink pb-2 font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-ink/50">
-            <span>Trang 04 · Liên hệ</span>
-            <span className="hidden sm:inline">Lơ Tơ Mơ · Số 00</span>
-            <span>Rao vặt</span>
-          </div>
-          <div className="h-[3px] bg-ink mt-[3px]" />
-        </Reveal>
-
-        {/* ── HEAD ─────────────────────────────────────────── */}
-        <Reveal className="mt-8 text-center">
-          <p className="font-mono uppercase tracking-[0.25em] text-orange-accent text-xs mb-3">
-            Liên hệ
-          </p>
-          <h2 className="font-baloo font-extrabold text-4xl md:text-6xl text-ink leading-[0.98]">
-            Ghé thăm Lơ Tơ Mơ
-          </h2>
-          <p className="font-itim italic text-lg text-ink/60 mt-3">
-            Một góc phố ở Thủ Đức, mở cửa mỗi chiều tối.
-          </p>
-        </Reveal>
-
         {/* ── BODY ─────────────────────────────────────────── */}
-        <div className="mt-10 grid md:grid-cols-2 gap-10 md:gap-0">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-20">
           {/* left — directory */}
-          <Reveal variants={fadeLeft} className="md:pr-10">
+          <Reveal variants={fadeLeft}>
+            <h2 className="mb-6 font-baloo text-4xl font-extrabold leading-none text-ink md:text-6xl">
+              Ghé quán
+            </h2>
             <dl className="border-t-2 border-ink">
               {contactInfo.map((item) => (
                 <div
@@ -90,7 +61,13 @@ export default function Contact() {
                     {item.label}
                   </dt>
                   <dd className="text-[15px] text-ink/80 text-right flex items-center gap-2 flex-wrap justify-end">
-                    <span>{item.value}</span>
+                    {item.href ? (
+                      <a href={item.href} className="hover:text-matcha">
+                        {item.value}
+                      </a>
+                    ) : (
+                      <span>{item.value}</span>
+                    )}
                     {item.live && (
                       <span
                         className={`inline-block px-2 py-0.5 leading-none font-mono text-[9px] uppercase tracking-wide ${
@@ -138,10 +115,9 @@ export default function Contact() {
           {/* right — map */}
           <Reveal
             variants={fadeRight}
-            className="md:pl-10 md:border-l md:border-ink/15"
           >
             <figure>
-              <div className="relative aspect-[4/3] border-2 border-ink overflow-hidden">
+              <div className="relative sticker-shadow aspect-[4/3] border-2 border-ink">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.3837976125797!2d106.76104400000001!3d10.858385499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317527004fba8787%3A0x8230d23dcc9b2a2c!2zTMahIFTGoSBNxqE!5e0!3m2!1svi!2s!4v1784909376305!5m2!1svi!2s"
                   title="Bản đồ Lơ Tơ Mơ"
@@ -157,9 +133,6 @@ export default function Contact() {
                   <span className="font-mono text-sm">Thủ Đức</span>
                 </div>
               </div>
-              <figcaption className="font-mono text-[10px] leading-snug text-ink/50 mt-2 border-t border-ink/10 pt-1.5">
-                Bản đồ: Google Maps · vị trí quán tại Thủ Đức.
-              </figcaption>
             </figure>
 
             <a

@@ -1,7 +1,8 @@
 "use client";
 
 import { Reveal, StaggerParent, StaggerItem } from "./Motion";
-import { motion } from "framer-motion";
+import Logo from "./Logo";
+import { contactInfo } from "@/data/contact";
 import { GRAB_URL } from "@/data/order";
 
 const socials = [
@@ -24,15 +25,6 @@ const socials = [
     ),
   },
   {
-    name: "TikTok",
-    href: "#",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46v-7.15a8.16 8.16 0 005.58 2.17v-3.44a4.85 4.85 0 01-1.99-4.55h1.99z" />
-      </svg>
-    ),
-  },
-  {
     name: "GrabFood",
     href: GRAB_URL,
     icon: (
@@ -44,11 +36,10 @@ const socials = [
 ];
 
 const contents = [
-  { n: "01", label: "Trang chủ", href: "#home", page: "Tr.01" },
-  /* Thực đơn in rời, không đánh số trang trong ấn phẩm */
-  { n: "02", label: "Thực đơn", href: "#menu", page: "Tờ rời" },
-  { n: "03", label: "Không gian", href: "#gallery", page: "Tr.03" },
-  { n: "04", label: "Liên hệ", href: "#contact", page: "Tr.04" },
+  { n: "01", label: "Trang chủ", href: "#home", page: "Giới thiệu" },
+  { n: "02", label: "Thực đơn", href: "#menu", page: "Món và giá" },
+  { n: "03", label: "Hình ảnh", href: "#gallery", page: "Món và quán" },
+  { n: "04", label: "Liên hệ", href: "#contact", page: "Bản đồ" },
 ];
 
 export default function Footer() {
@@ -57,23 +48,21 @@ export default function Footer() {
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6 py-14">
         {/* colophon marginalia */}
         <div className="flex items-center justify-between border-b border-paper/20 pb-2 font-mono text-[10px] uppercase tracking-widest text-paper/40">
-          <span>Colophon</span>
-          <span className="hidden sm:inline">Ấn phẩm số 00</span>
+          <span>Lơ Tơ Mơ</span>
+          <span className="hidden sm:inline">Matcha và trà sữa</span>
           <span>Thủ Đức · 2026</span>
         </div>
 
         <StaggerParent className="grid md:grid-cols-3 gap-12 mt-10">
           {/* masthead */}
           <StaggerItem>
-            <h3 className="font-baloo font-extrabold text-3xl tracking-wide -rotate-2 inline-block">
-              Lơ Tơ Mơ
-            </h3>
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-orange-accent mt-2">
-              Tạp chí Matcha đường phố
+            <Logo className="w-44 -rotate-2" />
+            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-orange-accent mt-4">
+              Matcha · Houjicha · Trà sữa
             </p>
             <p className="text-paper/55 text-sm leading-relaxed max-w-xs mt-4">
-              Matcha Uji nguyên chất, pha kiểu đường phố. Đậm vị, mát lạnh, mang
-              đi khắp mọi nẻo.
+              Quán nước ở Thủ Đức, có thêm trà trái cây và cà phê. Đặt giao qua
+              GrabFood.
             </p>
             <div className="flex gap-3 mt-6">
               {socials.map((social) => (
@@ -115,24 +104,21 @@ export default function Footer() {
             </ul>
           </StaggerItem>
 
-          {/* subscribe */}
+          {/* visit */}
           <StaggerItem>
             <h4 className="font-mono uppercase text-[11px] tracking-widest text-paper/40 mb-4">
-              Đặt số mới
+              Ghé quán
             </h4>
-            <p className="text-paper/55 text-sm mb-4">
-              Để lại email để nhận số mới, ưu đãi và sự kiện của Lơ Tơ Mơ.
-            </p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                placeholder="Email của bạn"
-                className="flex-1 min-w-0 px-4 py-2.5 bg-transparent text-sm text-paper placeholder:text-paper/35 border-2 border-paper/30 focus:outline-none focus:border-orange-accent transition-colors"
-              />
-              <motion.button className="px-5 py-2.5 bg-orange-accent text-ink font-mono uppercase text-sm border-2 border-ink hover:opacity-90 transition-opacity">
-                Gửi
-              </motion.button>
-            </div>
+            <dl className="space-y-3">
+              {contactInfo.map((c) => (
+                <div key={c.label}>
+                  <dt className="font-mono text-[11px] text-orange-accent">
+                    {c.label}
+                  </dt>
+                  <dd className="text-[15px] text-paper/70">{c.value}</dd>
+                </div>
+              ))}
+            </dl>
           </StaggerItem>
         </StaggerParent>
 
@@ -140,7 +126,7 @@ export default function Footer() {
         <Reveal>
           <div className="border-t-2 border-paper/20 mt-12 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-widest text-paper/40">
             <p>&copy; 2026 Lơ Tơ Mơ · Tất cả quyền được bảo lưu</p>
-            <p className="text-paper/30">In thủ công tại Thủ Đức · Số 00</p>
+            <p className="text-paper/30">30 đường số 16, Thủ Đức</p>
           </div>
         </Reveal>
       </div>

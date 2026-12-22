@@ -1,10 +1,21 @@
-/* Thông tin liên hệ — giờ mở lấy chung từ openingHours để không lệch */
-import { openingHours } from "./hero";
+import { openingHours } from "./hours";
 
-export type ContactRow = { label: string; value: string; live?: boolean };
+export const address = "30 đường số 16, Thủ Đức, TP.HCM";
+export const phone = "0867 517 546";
+
+export type ContactRow = {
+  label: string;
+  value: string;
+  href?: string;
+  live?: boolean;
+};
 
 export const contactInfo: ContactRow[] = [
-  { label: "Địa chỉ", value: "30 đường số 16, Thủ Đức" },
-  { label: "Giờ mở", value: openingHours.label, live: true },
-  { label: "Điện thoại", value: "0867 517 546" },
+  { label: "Địa chỉ", value: address },
+  { label: "Giờ mở cửa", value: `${openingHours.label} mỗi ngày`, live: true },
+  {
+    label: "Điện thoại",
+    value: phone,
+    href: `tel:${phone.replaceAll(" ", "")}`,
+  },
 ];

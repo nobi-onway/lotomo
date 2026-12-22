@@ -21,11 +21,11 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lơ Tơ Mơ | Trà Matcha Thủ Công",
+  title: "Lơ Tơ Mơ | Matcha, houjicha, trà sữa ở Thủ Đức",
   description:
-    "Lơ Tơ Mơ - Thưởng thức matcha thủ công Nhật Bản chính hãng. Không gian yên bình, hương vị tinh tế.",
+    "Menu và giá của quán Lơ Tơ Mơ: matcha, houjicha, trà sữa, trà trái cây, cà phê. 30 đường số 16, Thủ Đức, mở cửa 10:00 – 21:00.",
   icons: {
-    icon: "/favicon.svg",
+    icon: "/favicon.png",
   },
 };
 

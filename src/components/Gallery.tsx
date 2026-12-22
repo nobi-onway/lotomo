@@ -2,16 +2,8 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "./Motion";
-import { DoodleCamera } from "./icons/Doodle";
-
-const galleryItems = [
-  { title: "Pha chế", subtitle: "Thủ công tỉ mỉ" },
-  { title: "Không gian", subtitle: "Yên bình" },
-  { title: "Nguyên liệu", subtitle: "Nhập từ Uji" },
-  { title: "Latte art", subtitle: "Từng chi tiết" },
-  { title: "Workshop", subtitle: "Trải nghiệm trà" },
-  { title: "Góc nhỏ", subtitle: "Phố chậm lại" },
-];
+import Image from "next/image";
+import type { ShopPhoto } from "@/data/photos";
 
 type Dir = "left" | "right";
 
@@ -45,23 +37,19 @@ function Frame({
   item,
   code,
 }: {
-  item: { title: string; subtitle: string };
+  item: ShopPhoto;
   code: string;
 }) {
   return (
     <div className="w-44 sm:w-52 shrink-0">
-      <div className="relative aspect-[3/2] bg-matcha overflow-hidden">
-        {/* printed halftone */}
-        <div
-          className="absolute inset-0 opacity-25 mix-blend-multiply"
-          style={{
-            backgroundImage: "radial-gradient(var(--ink) 1px, transparent 1px)",
-            backgroundSize: "5px 5px",
-          }}
+      <div className="relative aspect-[3/4] bg-ink overflow-hidden">
+        <Image
+          src={item.src}
+          alt="Ảnh chụp tại quán Lơ Tơ Mơ"
+          fill
+          sizes="208px"
+          className={`object-cover ${item.zoom ? "scale-[2.05]" : ""}`}
         />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <DoodleCamera className="text-paper/50" size={26} />
-        </div>
       </div>
 
       {/* film-edge caption */}
@@ -70,7 +58,7 @@ function Frame({
           {code}
         </span>
         <span className="font-mono text-[9px] uppercase tracking-wide text-ink/50 truncate">
-          {item.title}
+          Lơ Tơ Mơ
         </span>
       </div>
     </div>
@@ -83,7 +71,7 @@ function FilmStrip({
   rotate,
   animate,
 }: {
-  items: typeof galleryItems;
+  items: ShopPhoto[];
   dir: Dir;
   rotate: string;
   animate: boolean;
@@ -96,7 +84,7 @@ function FilmStrip({
       {/* film-edge print */}
       <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.22em] text-orange-accent/80 px-0.5 pb-1.5">
         <span>Lơ Tơ Mơ 400</span>
-        <span>Cuộn 01 ▸ Không gian</span>
+        <span>@lotomo.saigon</span>
       </div>
 
       <Sprockets dir={dir} animate={animate} />
@@ -131,41 +119,25 @@ function FilmStrip({
   );
 }
 
-export default function Gallery() {
+export default function Gallery({ photos }: { photos: ShopPhoto[] }) {
   const reduceMotion = useReducedMotion();
   const animate = !reduceMotion;
 
   return (
     <section id="gallery" className="py-10 md:py-28 bg-paper overflow-hidden">
       <div className="max-w-6xl 2xl:max-w-[1400px] mx-auto px-6">
-        {/* ── FOLIO HEADER ─────────────────────────────────── */}
-        <Reveal>
-          <div className="flex items-center justify-between border-b-2 border-ink pb-2 font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-ink/50">
-            <span>Trang 03 · Không gian</span>
-            <span className="hidden sm:inline">Lơ Tơ Mơ · Số 00</span>
-            <span>Phóng sự ảnh</span>
-          </div>
-          <div className="h-[3px] bg-ink mt-[3px]" />
-        </Reveal>
-
         {/* ── HEAD ─────────────────────────────────────────── */}
-        <Reveal className="mt-8 text-center">
-          <p className="font-mono uppercase tracking-[0.25em] text-orange-accent text-xs mb-3">
-            Không gian
-          </p>
+        <Reveal className="text-center">
           <h2 className="font-baloo font-extrabold text-4xl md:text-6xl text-ink leading-[0.98]">
-            Khoảnh khắc tại Lơ Tơ Mơ
+            Khoảnh khắc ở <span className="whitespace-nowrap">Lơ Tơ Mơ</span>
           </h2>
-          <p className="font-itim italic text-lg text-ink/60 mt-3">
-            Một cuộn phim ghi lại những góc nhỏ của quán.
-          </p>
         </Reveal>
 
         {/* ── CONTACT SHEET ────────────────────────────────── */}
         <div className="mt-12 max-w-4xl mx-auto space-y-8">
           <Reveal>
             <FilmStrip
-              items={galleryItems}
+              items={photos}
               dir="left"
               rotate="-rotate-[0.5deg]"
               animate={animate}
@@ -173,7 +145,7 @@ export default function Gallery() {
           </Reveal>
           <Reveal>
             <FilmStrip
-              items={[...galleryItems].reverse()}
+              items={[...photos].reverse()}
               dir="right"
               rotate="rotate-[0.5deg]"
               animate={animate}

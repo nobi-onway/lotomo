@@ -9,6 +9,7 @@ import TornEdge from "@/components/TornEdge";
 import GameSelector from "@/components/games/GameSelector";
 import Reader from "@/components/mobile/Reader";
 import Panel from "@/components/mobile/Panel";
+import { getShopPhotos } from "@/data/photos";
 
 export default function Home() {
   return (
@@ -27,7 +28,7 @@ export default function Home() {
           <Menu />
         </Panel>
         <Panel id="gallery">
-          <Gallery />
+          <Gallery photos={getShopPhotos()} />
         </Panel>
         <Panel id="contact" tone="ink">
           <Contact />

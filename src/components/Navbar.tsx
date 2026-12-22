@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { sections } from "@/data/nav";
+import Logo from "./Logo";
 
 /* Chỉ dùng từ md trở lên — mobile điều hướng bằng thanh tab dưới (BottomTabs) */
 export default function Navbar() {
@@ -35,12 +36,17 @@ export default function Navbar() {
       transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        {/* đầu trang đã có logo lớn nên logo nhỏ chỉ hiện khi cuộn xuống */}
         <motion.a
           href="#home"
-          className="font-baloo font-extrabold text-2xl tracking-wide -rotate-2 text-matcha"
+          tabIndex={scrolled ? undefined : -1}
+          aria-hidden={!scrolled}
+          className={`-rotate-2 text-logo transition-opacity duration-300 ${
+            scrolled ? "" : "pointer-events-none opacity-0"
+          }`}
           whileHover={{ scale: 1.05, rotate: 0 }}
         >
-          Lơ Tơ Mơ
+          <Logo className="w-28" />
         </motion.a>
 
         <ul className="flex items-center gap-8">

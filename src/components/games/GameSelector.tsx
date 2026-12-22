@@ -56,6 +56,8 @@ function useOnDarkBackground() {
         const el = document.querySelector(selector);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
+        /* mobile: footer ở trang trượt ngang khác thì bỏ qua */
+        if (rect.left >= window.innerWidth || rect.right <= 0) continue;
         const top = rect.top + window.scrollY;
         const bottom = top + rect.height;
         if (checkY >= top && checkY <= bottom) {

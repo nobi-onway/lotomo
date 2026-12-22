@@ -1,216 +1,224 @@
+/* Thực đơn — lấy theo https://lotomo.posapp.vn/ (12/2026).
+   Đổi giá/món trên POS thì cập nhật lại ở đây. */
+
 export interface MenuItem {
   name: string;
-  description?: string;
-  /** Price for size M, used together with priceL when a drink has two sizes */
-  priceM?: string;
-  /** Price for size L, used together with priceM when a drink has two sizes */
-  priceL?: string;
-  /** Single price, used when a drink only has one size */
-  price?: string;
-  /** Optional highlight sticker, e.g. "Bán chạy", "Mới", "Đặc biệt" */
-  tag?: string;
-  /** Marks a house-signature drink (footnote ✳) */
-  signature?: boolean;
+  /** Giá (đồng) theo size; món một giá thì chỉ có một phần tử và bỏ `size` */
+  prices: { size?: string; price: number }[];
+  /** Ảnh trong /public/menu */
+  image: string;
 }
 
 export interface MenuCategory {
   id: string;
   title: string;
-  /** Small note shown next to the title, e.g. "Size L" */
-  note?: string;
-  /** Short editorial line under the category title */
-  subtitle?: string;
   items: MenuItem[];
 }
 
-export interface MenuOption {
-  name: string;
-  description?: string;
-  /** Extra charge, e.g. "+5.000" */
-  extra?: string;
-}
-
-export interface MenuOptionGroup {
-  id: string;
-  title: string;
-  options: MenuOption[];
-}
+const ml = (m: number, l: number) => [
+  { size: "M", price: m },
+  { size: "L", price: l },
+];
+const only = (price: number, size?: string) => [{ size, price }];
 
 export const menuCategories: MenuCategory[] = [
   {
-    id: "best-seller",
-    title: "Best Seller",
-    subtitle: "Ba cái tên được gọi nhiều nhất mỗi ngày",
+    id: "matcha",
+    title: "Matcha",
     items: [
       {
         name: "Matcha Latte",
-        description: "Sữa tươi, matcha",
-        priceM: "25.000",
-        priceL: "30.000",
-        tag: "Bán chạy",
-        signature: true,
+        prices: ml(27000, 32000),
+        image: "/menu/matcha-latte.webp",
       },
       {
-        name: "Matcha Xoài",
-        description: "Sữa tươi, matcha, mứt xoài",
-        priceM: "30.000",
-        priceL: "35.000",
-        tag: "Mới",
+        name: "Matcha Oatmilk",
+        prices: ml(30000, 35000),
+        image: "/menu/matcha-oatmilk.webp",
       },
       {
         name: "Matcha Caramel",
-        description: "Sữa tươi, matcha, sốt caramel",
-        priceM: "30.000",
-        priceL: "35.000",
-      },
-    ],
-  },
-  {
-    id: "must-try",
-    title: "Must Try",
-    subtitle: "Barista gợi ý bạn thử một lần",
-    items: [
-      {
-        name: "Creamy Matcha",
-        description: "Sữa tươi, matcha, lớp kem béo ngậy",
-        priceM: "30.000",
-        priceL: "35.000",
+        prices: ml(30000, 35000),
+        image: "/menu/matcha-caramel.webp",
       },
       {
-        name: "Matcha Cold Whisk",
-        description: "Matcha whisk với sữa lạnh",
-        priceM: "30.000",
-        priceL: "35.000",
+        name: "Matcha Xoài",
+        prices: ml(30000, 35000),
+        image: "/menu/matcha-xoai.webp",
       },
       {
         name: "Matcha Dâu",
-        description: "Sữa tươi, matcha, mứt dâu",
-        priceM: "30.000",
-        priceL: "35.000",
+        prices: ml(30000, 35000),
+        image: "/menu/matcha-dau.webp",
+      },
+      {
+        name: "Creamy Matcha",
+        prices: ml(30000, 35000),
+        image: "/menu/creamy-matcha.webp",
       },
     ],
   },
   {
     id: "matcha-fusion",
     title: "Matcha Fusion",
-    subtitle: "Matcha hoà cùng lớp topping đặc trưng",
     items: [
       {
-        name: "Matcha Tiramisu",
-        description: "Sữa tươi, matcha, tiramisu",
-        priceM: "35.000",
-        priceL: "40.000",
-        tag: "Đặc biệt",
-        signature: true,
+        name: "Matcha Cốm Dừa",
+        prices: ml(32000, 37000),
+        image: "/menu/matcha-com-dua.webp",
       },
       {
-        name: "Matcha Creamy Oreo",
-        description: "Sữa tươi, matcha, bánh oreo và lớp kem béo mịn",
-        priceM: "35.000",
-        priceL: "40.000",
+        name: "Brownie Matcha",
+        prices: ml(36000, 42000),
+        image: "/menu/brownie-matcha.webp",
       },
       {
-        name: "Matcha Pudding Chuối",
-        description: "Sữa tươi, matcha, bánh pudding chuối",
-        priceM: "35.000",
-        priceL: "40.000",
+        name: "Tiramisu Matcha",
+        prices: only(36000, "M"),
+        image: "/menu/tiramisu-matcha.webp",
+      },
+      {
+        name: "Coco Matcha",
+        prices: [
+          { size: "S", price: 35000 },
+          { size: "L", price: 40000 },
+        ],
+        image: "/menu/coco-matcha.webp",
+      },
+      {
+        name: "Oreo Matcha",
+        prices: only(35000, "M"),
+        image: "/menu/oreo-matcha.webp",
       },
     ],
   },
   {
-    id: "tra-sua-nguyen-la",
-    title: "Trà Sữa Nguyên Lá",
-    note: "Size L",
+    id: "houjicha",
+    title: "Houjicha",
     items: [
       {
-        name: "Lục Trà Sữa Hoàng Kim",
-        price: "25.000",
-        tag: "Bán chạy",
-        signature: true,
+        name: "Houjicha Latte",
+        prices: ml(27000, 32000),
+        image: "/menu/houjicha-latte.webp",
       },
-      { name: "Trà Sữa Hoàng Kim", price: "25.000" },
-      { name: "Hồng Trà Sữa / Lục Trà Sữa", price: "20.000" },
-      { name: "Trà Sữa Cacao", price: "25.000" },
-      { name: "Lục Trà Sữa Xoài Hoàng Kim", price: "25.000" },
-      { name: "Trà Sữa Matcha", price: "25.000" },
-      { name: "Hồng Trà Sữa Macchiato", price: "25.000" },
+      {
+        name: "Houjicha Oatmilk",
+        prices: ml(30000, 35000),
+        image: "/menu/houjicha-oatmilk.webp",
+      },
+      {
+        name: "Houjicha Creamy",
+        prices: ml(30000, 35000),
+        image: "/menu/houjicha-creamy.webp",
+      },
     ],
   },
   {
-    id: "cacao",
-    title: "Cacao",
-    subtitle: "Cacao nguyên chất, vị đậm ít ngọt",
+    id: "tra-sua",
+    title: "Trà sữa",
     items: [
-      { name: "Cacao Latte", priceM: "25.000", priceL: "30.000" },
-      { name: "Cacao Kem Muối", priceM: "30.000", priceL: "35.000" },
       {
-        name: "Cacao Tiramisu",
-        priceM: "35.000",
-        priceL: "40.000",
-        tag: "Đặc biệt",
+        name: "Ô Lông Sữa Đặc Sản",
+        prices: only(25000, "L"),
+        image: "/menu/o-long-sua-dac-san.webp",
       },
-      { name: "Cacao Oatside", priceM: "30.000", priceL: "35.000" },
-    ],
-  },
-  {
-    id: "tra-nguyen-ban",
-    title: "Trà Nguyên Bản",
-    note: "Size L",
-    items: [
-      { name: "Hồng Trà Sủi Bọt", price: "12.000" },
-      { name: "Hồng Trà Thạch Dừa", price: "15.000" },
-      { name: "Hồng Trà Macchiato", price: "22.000" },
-      { name: "Lục Trà Macchiato", price: "22.000" },
+      {
+        name: "Ô Lông Nhài Sữa",
+        prices: only(25000, "L"),
+        image: "/menu/o-long-nhai-sua.webp",
+      },
+      {
+        name: "Trà Xanh Nhài Sữa",
+        prices: only(25000, "L"),
+        image: "/menu/tra-xanh-nhai-sua.webp",
+      },
+      {
+        name: "Trà Sữa Xoài",
+        prices: only(27000),
+        image: "/menu/tra-sua-xoai.webp",
+      },
+      {
+        name: "Ô Lông Sữa Cacao",
+        prices: only(27000, "L"),
+        image: "/menu/o-long-sua-cacao.webp",
+      },
     ],
   },
   {
     id: "tra-trai-cay",
-    title: "Trà Trái Cây",
-    note: "Size L",
+    title: "Trà trái cây",
     items: [
-      { name: "Lục Trà Dưa Lưới", price: "22.000" },
-      { name: "Lục Trà Việt Quất", price: "22.000" },
-      { name: "Lục Trà Xoài", price: "22.000" },
-      { name: "Lục Trà Xoài Macchiato", price: "25.000" },
-      { name: "Hồng Trà Dâu Macchiato", price: "25.000" },
-    ],
-  },
-];
-
-export const toppings: MenuItem[] = [
-  { name: "Trân Châu Hoàng Kim Mini", price: "5.000" },
-  { name: "Hạt Củ Năng", price: "5.000" },
-  { name: "Thạch Dừa Nguyên Vị", price: "5.000" },
-  { name: "Ô Long 3Q", price: "5.000" },
-  { name: "Trân Châu Trắng", price: "5.000" },
-];
-
-export const menuOptionGroups: MenuOptionGroup[] = [
-  {
-    id: "loai-sua",
-    title: "Chọn Loại Sữa",
-    options: [
-      { name: "Sữa Tươi", description: "Mặc định" },
-      { name: "Sữa Oatside", extra: "+5.000" },
+      {
+        name: "Lục Trà Dưa Lưới",
+        prices: only(25000, "L"),
+        image: "/menu/luc-tra-dua-luoi.webp",
+      },
+      {
+        name: "Lục Trà Xoài",
+        prices: only(25000, "L"),
+        image: "/menu/luc-tra-xoai.webp",
+      },
+      {
+        name: "Ô Lông Macchiato",
+        prices: only(25000, "L"),
+        image: "/menu/o-long-macchiato.webp",
+      },
+      {
+        name: "Lục Trà Xoài Macchiato",
+        prices: only(25000, "L"),
+        image: "/menu/luc-tra-xoai-macchiato.webp",
+      },
     ],
   },
   {
-    id: "bot-matcha",
-    title: "Chọn Bột Matcha",
-    options: [
+    id: "ca-phe",
+    title: "Cà phê",
+    items: [
       {
-        name: "Matcha Lơ Mơ",
-        description: "Thơm trà, không tanh, hậu thanh",
+        name: "Đen Đá",
+        prices: only(20000, "M"),
+        image: "/menu/den-da.webp",
       },
       {
-        name: "Uji Kawa",
-        description: "Chát nhẹ, không tanh, hậu thanh",
-        extra: "+5.000",
+        name: "Cà Phê Sữa",
+        prices: only(22000, "M"),
+        image: "/menu/ca-phe-sua.webp",
       },
       {
-        name: "Fuji Mk4",
-        description: "Đậm trà, nutty, béo ngậy, thơm đậu rang",
-        extra: "+10.000",
+        name: "Bạc Xỉu",
+        prices: only(25000, "M"),
+        image: "/menu/bac-xiu.webp",
+      },
+      {
+        name: "Cà Phê Muối",
+        prices: only(25000, "S"),
+        image: "/menu/ca-phe-muoi.webp",
+      },
+    ],
+  },
+  {
+    id: "topping",
+    title: "Topping",
+    items: [
+      {
+        name: "Trân Châu Hoàng Kim Mini",
+        prices: only(5000),
+        image: "/menu/tran-chau-hoang-kim-mini.webp",
+      },
+      {
+        name: "Trân Châu Trắng",
+        prices: only(5000),
+        image: "/menu/tran-chau-trang.webp",
+      },
+      {
+        name: "Thạch Lá Dứa",
+        prices: only(5000),
+        image: "/menu/thach-la-dua.webp",
+      },
+      {
+        name: "Milkfoam",
+        prices: only(7000),
+        image: "/menu/milkfoam.webp",
       },
     ],
   },
