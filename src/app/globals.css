@@ -17,7 +17,6 @@
   --paper: #f2ecdd;
   --matcha: #1f7a3d;
   --orange-accent: #e8641a;
-  --logo: #1d5632; /* màu gốc của logo */
 }
 
 @theme inline {
@@ -35,7 +34,6 @@
   --color-paper: var(--paper);
   --color-matcha: var(--matcha);
   --color-orange-accent: var(--orange-accent);
-  --color-logo: var(--logo);
   --font-itim: var(--font-itim);
   --font-baloo: var(--font-baloo);
   --font-mono: var(--font-plex-mono);

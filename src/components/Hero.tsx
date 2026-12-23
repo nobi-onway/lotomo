@@ -28,7 +28,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-9 px-6 md:grid-cols-2 md:gap-14 lg:gap-20">
         <div>
-          <h1 className="text-logo">
+          <h1>
             <Logo className="w-full max-w-[34rem]" />
           </h1>
           <p className="mt-6 font-baloo text-2xl font-bold leading-snug text-ink md:mt-10 md:text-4xl">

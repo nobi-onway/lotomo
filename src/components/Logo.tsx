@@ -1,12 +1,19 @@
-/* Logo quán — dùng logo.png làm mask nên màu ăn theo `text-*` của phần tử cha.
+/* Logo quán — dùng logo.png làm mask, mặc định là màu xanh gốc của logo.
    Chỉ cần đặt chiều rộng (w-*), chiều cao tự theo tỉ lệ. */
-export default function Logo({ className = "" }: { className?: string }) {
+export default function Logo({
+  className = "",
+  color = "#1d5632",
+}: {
+  className?: string;
+  color?: string;
+}) {
   return (
     <span
       role="img"
       aria-label="Lơ Tơ Mơ"
-      className={`block bg-current ${className}`}
+      className={`block ${className}`}
       style={{
+        backgroundColor: color,
         aspectRatio: "957 / 243",
         maskImage: "url(/logo.png)",
         maskSize: "contain",

@@ -41,7 +41,7 @@ export default function Navbar() {
           href="#home"
           tabIndex={scrolled ? undefined : -1}
           aria-hidden={!scrolled}
-          className={`-rotate-2 text-logo transition-opacity duration-300 ${
+          className={`-rotate-2 transition-opacity duration-300 ${
             scrolled ? "" : "pointer-events-none opacity-0"
           }`}
           whileHover={{ scale: 1.05, rotate: 0 }}
